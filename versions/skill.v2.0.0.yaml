@@ -1,0 +1,407 @@
+# ============================================================================
+# claim-reading-under-frame — skill manifest
+# Repository: undefined_skill_call
+# Version:    2.0.0
+# Supersedes: 1.1.0
+# Date:       2026-12-15
+# ============================================================================
+# RELEASE CLASS: MAJOR
+# Basis: this release changes the NODE SET (X11) and the TERMINATION RULE (C1).
+# A run executed under 1.1.0 would produce a different output under 2.0.0.
+# Prior outputs are DOWNGRADED, not withdrawn. See `migration`.
+# ============================================================================
+
+skill:
+  name: claim-reading-under-frame
+  version: 2.0.0
+  supersedes: 1.1.0
+  status: draft_unverified
+  premise: >
+    Measure is prior to substance. A claim is what its terms permit, not what
+    its cadence suggests.
+  rule: "Separate frame from finding before responding to either."
+  invoke_when:
+    - claim is abstract, metaphorical, or aphoristic
+    - claim mixes observation with interpretation
+    - cadence is doing more work than the terms
+    - claim is being used as authority rather than as input
+  invoke_when_not:                                    # NEW in 2.0.0 (P4, P5)
+    conditions:
+      - input is a request rather than a claim
+      - input is normative rather than descriptive
+    note: >
+      In both cases the status ladder does not apply. The skill may still
+      segment and read such inputs, but it must not issue a truth status for
+      them. Six of six inputs in the originating thread were requests, and the
+      ladder was applied to them anyway.
+
+authority:
+  root: recursive_reading
+  may_invoke: [base_procedure, self_with_stable_root]
+  may_not: [redefine_rationals, persist_beyond_session]
+
+# ----------------------------------------------------------------------------
+threads:                                              # UNCHANGED in 2.0.0
+  A:
+    name: root_reading
+    axis: bivalent
+    directions: [face_value, adversarial]
+    terminates_in: verdict
+  B:
+    name: root_re_conditional
+    axis: non_bivalent
+    state: intentional_agnostic
+    operation: differential_speculation
+    terminates_in: located_tension
+  differential:
+    rule: never_average
+    outcomes:
+      univocal:   {A: verdict,    B: no_tension}
+      located:    {A: verdict,    B: tension}
+      structural: {A: no_verdict, B: agnostic_holds}
+  why_two_axes: >
+    A and B sit on different axes, not opposite ends of one. A evaluates;
+    B refuses to. The differential therefore reports what the agnostic thread
+    sees that the evaluative thread structurally cannot.
+
+# ----------------------------------------------------------------------------
+boundaries:
+  segmentation:
+    defined_by: punctuation
+    cost: low
+    scope: local
+
+    # ---- X11 RESOLUTION -----------------------------------------------
+    # 1.1.0 carried one table, `marks`, in which five entries named EVENTS
+    # and one entry (`:`) named a RELATION. That is a type error in the
+    # table, not a modelling choice. 2.0.0 splits the table in two.
+    #
+    # 1.1.0 also carried a rule saying marks are "boundary events inside a
+    # segment, never extra nodes." Run 6 applied the table against the rule
+    # and counted the colon as a node boundary. 2.0.0 states precedence
+    # explicitly so that cannot recur silently.
+    # -------------------------------------------------------------------
+
+    precedence: >
+      Where a table entry and a rule disagree, the rule governs and the table
+      entry is a defect to be reported, not applied. 1.1.0 did not state this.
+      Run 6 applied the table against the rule, which is how the colon became
+      a node boundary and the premise escaped scrutiny.
+
+    marks:                       # BOUNDARY marks — these create nodes
+      ".": closure
+      ",": attachment
+      "?": request_not_claim
+      "!": emphasis_load
+      ";": unnamed_relation
+
+    relations:                   # RELATION marks — these do NOT create nodes
+      ":":
+        type: specification
+        creates_node: false
+        rule: >
+          The segment before the colon is the specification; the segment after
+          is what it specifies. They remain ONE node until the relation is
+          resolved.
+        resolves_to:
+          specification_holds: >
+            The second segment genuinely specifies the first. The node is one
+            node and the relation is internal to it.
+          specification_fails: >
+            The second segment does not specify the first. The node is still
+            one node, now carrying a failed internal relation. The premise does
+            not become a separate finding; it becomes the reason the node fails.
+        on_fail: >
+          A failed specification is a finding about the node, not a node of its
+          own. This is the laundering channel 1.1.0 left open: giving the
+          premise its own node let the instruction proceed as though the
+          premise were settled.
+
+    node_count_rule: "nodes = boundary_marks + 1"
+    relation_count_rule: "relations are counted inside nodes, never between them"
+
+  governance:
+    defined_by: [context, textual_structure]
+    cost: high
+    scope: global
+    detector: null                # C3 — still a definition without mechanism
+
+  misalignment:
+    status: finding
+    meaning: a segment straddles a governance boundary
+    note: forbidding straddle would be a modeling error
+
+# ----------------------------------------------------------------------------
+statuses:
+  # --- descriptive claims (unchanged from 1.1.0) ---
+  verified:      {citable: true,  test: "could name the measurement"}
+  supported:     {citable: true,  test: "evidence exists, alternatives survive"}
+  contested:     {citable: true,  test: "both sides nameable, neither wins"}
+  coherent:      {citable: false, test: "no test could refute", note: frame_not_finding}
+  not_supported: {citable: false, test: "mechanism wrong even if shape right"}
+  contradicted:  {citable: false, test: "a named counterexample exists"}
+  incoherent:    {citable: false, test: "the terms cannot be jointly satisfied"}
+  derived:       {citable: false, test: "follows from a premise; premise unverified"}
+  located:       {citable: false, test: "a tension was found; a tension is not a finding"}
+  no_status:     {citable: false, test: "no test was available",
+                  note: "not the same as empty — empty means tested and found nothing"}
+
+  # --- NEW in 2.0.0 ---
+  novel_partial:                                      # P6
+    citable: false
+    test: "novel in site, present in substance"
+    note: >
+      Content that did not appear at this node before but whose substance is
+      already in the comparison set. Relocation is the standard case.
+      novel_partial does not satisfy the termination motive on its own; it
+      requires an advance check to terminate.
+  request:                                            # P4
+    citable: false
+    test: "input has no truth value"
+    note: >
+      Requests are not claims. They may be segmented, read, and answered, but
+      no truth status may be issued for them.
+  normative:                                          # P5
+    citable: false
+    test: "input prescribes rather than describes"
+    note: >
+      The ladder is descriptive. A normative claim can be coherent or
+      incoherent, but not verified or contradicted. Applying the descriptive
+      ladder to a normative claim is a category error, not a strict reading.
+
+# ----------------------------------------------------------------------------
+rationals:
+  R1: {rule: "every claim carries a status",
+       fails_when: "a claim is left unstatused"}
+  R2: {rule: "report what was not verified",
+       fails_when: "an untested claim is presented as tested"}
+  R3: {rule: "coherent is never cited",
+       fails_when: "a frame is used as a finding"}
+  R4: {rule: "the output points at the objective, not at prior output",
+       fails_when: "the answer is about the last answer"}
+  R5:                                                 # NEW in 2.0.0 (C1)
+    rule: "the comparison set is declared at invocation and recorded in the output"
+    fails_when: "a novelty verdict is issued without a named comparison set"
+    default: "session_dag union committed_artifacts_at_pinned_version"
+
+# ----------------------------------------------------------------------------
+termination:
+  motive: novelty
+
+  # ---- C1 RESOLVED ---------------------------------------------------
+  # 1.1.0 asked a two-way question: session DAG or full corpus? That question
+  # names two of three predicates and calls them one thing. It also omits the
+  # predicate that governs whether the work is done.
+  # -------------------------------------------------------------------
+  comparison_set:
+    declared: true
+    default: [session_dag, committed_artifacts_at_pinned_version]
+    excluded_by_default: [prior_conversations, live_sources]
+    rule: "an undeclared comparison set makes every novelty verdict uninterpretable"
+
+  predicates:
+    repetition:
+      question: "has this node already appeared in the comparison set?"
+      test: hash_comparison
+      cost: O(1)
+      terminates: loops_within_a_session
+      sound_as_termination: true
+    discovery:
+      question: "is this content absent from the corpus?"
+      test: corpus_index_search
+      cost: high
+      terminates: the_exploration
+      sound_as_termination: true
+      unavailable_when: "no corpus index exists"
+    advance:
+      question: "does this content change the answer to the objective?"
+      test: R4_reference_check
+      cost: requires_a_stated_objective
+      terminates: the_answer
+      sound_as_termination: true
+
+  fast_path:
+    on: repetition
+    rule: >
+      Repetition may terminate immediately. Repetition implies non-novelty and
+      that inference is sound.
+
+  forbidden_inference:                                # the actual C1 bug
+    from: "repetition is empty"
+    to: "content is novel"
+    why: >
+      Affirming the converse. Non-repetition is necessary for novelty and not
+      sufficient. 1.1.0 used the fast path's NEGATION as a finding, which is
+      how six runs reported "novel content present" without testing it.
+
+  rule: >
+    Terminate when all three predicates are empty. Absence of repetition may
+    not terminate, and may not be reported as novelty.
+
+  degradation:                                        # P9
+    when: "the corpus is unreadable"
+    discovery_becomes: no_status
+    not: empty
+    reporting: "session-relative; corpus unreadable"
+    forbidden: "the word novel, unqualified"
+    why: >
+      Empty means the search ran and found nothing. no_status means the search
+      never ran. Conflating them converts an untested predicate into a passed
+      test — the same laundering shape the derived guard exists to close, one
+      level up.
+
+  escalation: >
+    If root is stable and a rational still fails, the failure is in the
+    rationals; escalate rather than loop.
+
+# ----------------------------------------------------------------------------
+checks:                                               # NEW block in 2.0.0
+  apophenia_repair:                                   # P8
+    required: true
+    when: "a generative method produced a finding"
+    rule: >
+      Every finding produced by a generative method must be paired with a
+      testing method before it is reported. A generator run without its test
+      is a procedure that always succeeds.
+    why: >
+      Five consecutive runs produced "Located" with no test in opposition.
+      The pattern was visible only after the distribution was counted.
+  degenerate_distribution:                            # P7 (E25)
+    required: true
+    when: "three or more runs of the same check have completed"
+    rule: >
+      Count the outcome distribution. If one outcome accounts for every run,
+      the check is not discriminating and its verdicts are signals about the
+      instrument, not findings about the inputs.
+    action: "report the degeneracy; do not withdraw the findings, weaken them"
+  external_anchor:                                    # E27
+    required: true
+    when: "the comparison set is session-relative"
+    rule: >
+      Perform a periodic external reference check. If the corpus is unreadable,
+      report that the anchor was unavailable rather than omitting the check.
+    status: "unexercised — no internet re-fetching until 2027-01-02"
+
+# ----------------------------------------------------------------------------
+retention:                                            # UNCHANGED in 2.0.0
+  scope: session
+  unit: time_frame
+  overflow:
+    trigger: time_frame > retention_cap
+    authority_moves_to: caller
+    caller_appends: stateless_sessionless_store
+    effect: restructure_active_memory
+    direction: outward
+    capacity: bidirectional
+  guarantee: "store cannot hold authority: it has no container for it"
+
+# ----------------------------------------------------------------------------
+artifacts:
+  note: >
+    Nine code artifacts hang off this manifest by ID. Per SKILL.md only the
+    Python and Rust tests pass today; the remainder are unverified and were
+    not re-run for this release.
+  A1_tla:    {models: [segmentation, retention, overflow], status: unverified}
+  A2_quint:  {models: [segmentation, retention],          status: unverified}
+  A3_alloy:  {models: [authority, boundaries],            status: unverified}
+  A4_lean:   {models: [differential, sink_preservation],  status: unverified}
+  A5_coq:    {models: [segmentation_linearity],           status: unverified}
+  A6_agda:   {models: [termination, lexicographic],       status: unverified}
+  A7_dafny:  {models: [overflow, contracts],              status: unverified}
+  A8_rust:   {models: [authority_token],                  status: passing}
+  A9_python: {models: [reference_implementation],         status: passing}
+
+# ----------------------------------------------------------------------------
+conflicts:
+  X1:  {status: open, about: artifact_verification}
+  X2:  {status: open, about: artifact_verification}
+  X3:  {status: open, about: artifact_verification}
+  X4:  {status: open, about: artifact_verification}
+  X5:  {status: open, about: artifact_verification}
+  X6:  {status: open, about: artifact_verification}
+  X7:
+    status: premised
+    about: agda_measure
+    premise: lexicographic_ordering
+    establishes: [drain_termination, real_transition_modelled]
+    withholds: [located_unbounded, p_zero_fiber_ungoverned, open_process_termination]
+    located_regime: "p = 0, l free — outside the measure's reach"
+    residual: [X9, X10]
+  X8:  {status: open, about: artifact_verification}
+  X9:  {status: open, about: drift_regime}
+  X10: {status: open, about: open_process_termination}
+  X11:
+    status: resolved_in_2_0_0
+    about: colon_mark_type
+    was: >
+      boundaries.segmentation.marks assigned ":" the value "specification",
+      a relation, while the rule defined marks as boundary events. Both could
+      not hold.
+    resolution: >
+      The table was split. ":" moved to boundaries.segmentation.relations with
+      creates_node: false. Precedence between rule and table is now stated.
+    consequence: >
+      The colon contributes zero nodes. A premise introduced by a colon no
+      longer gets its own node and no longer escapes scrutiny by being counted
+      as one.
+    residual: >
+      The relation must still be resolved (specification_holds or
+      specification_fails). 2.0.0 supplies the vocabulary but no mechanism for
+      deciding which. That is a new open item, registered as C7.
+
+  # --- carried forward, still open ---
+  C2: {status: open, about: retention_cap_value}
+  C3: {status: open, about: governance_detector}
+  C4: {status: open, about: structural_outcome_unused}
+  C5: {status: open, about: authority_root_definition}
+  C6: {status: open, about: session_boundary}
+  C7: {status: open, about: specification_resolution_mechanism,
+       note: "introduced by the X11 resolution in this release"}
+
+# ----------------------------------------------------------------------------
+migration:
+  from: 1.1.0
+  to: 2.0.0
+  rule: "findings survive; sites are unverified; verdicts are re-issued"
+  items:
+    - id: M1
+      affects: "all six prior runs"
+      action: >
+        Retain the finding. Mark the site unverified. Re-issue the termination
+        verdict as "advance present; discovery no_status; corpus unreadable"
+        rather than "novel content present."
+    - id: M2
+      affects: "turn 3 segmentation"
+      action: >
+        The colon no longer splits. The node count must be recomputed under
+        node_count_rule. The prior prediction that "three nodes become one"
+        was stated before the count rule was formalized and should be
+        recomputed, not taken as given.
+      status: prediction_unverified
+    - id: M3
+      affects: "turn 5"
+      action: >
+        Never segmented. Same punctuation skeleton as turn 3, therefore the
+        same X11 exposure. Re-run under 2.0.0 before re-issuing.
+      status: not_done
+    - id: M4
+      affects: "all six differentials"
+      action: >
+        Retain "located." Mark as one of six identical outcomes. The warrant is
+        weakened, not the finding.
+    - id: M5
+      affects: "the strategy-exhaustion answer"
+      action: >
+        Unchanged. Its status was already logic-only and remains logic-only.
+        2.0.0 does not strengthen it and does not weaken it.
+
+# ----------------------------------------------------------------------------
+release_notes:
+  class: major
+  counts: {major: 2, minor: 6, patch: 1}
+  closed: [X11, C1]
+  opened: [C7]
+  not_closed: [X1-X10, C2-C6, degeneracy, E27]
+  verified_this_release: >
+    Nothing was checked against a live source. No internet re-fetching until
+    2027-01-02. This manifest is a draft, not a tested artifact.

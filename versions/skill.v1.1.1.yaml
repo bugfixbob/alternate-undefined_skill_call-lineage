@@ -1,0 +1,380 @@
+# ============================================================================
+# claim-reading-under-frame — skill manifest
+# Repository: undefined_skill_call
+# ============================================================================
+
+skill:
+  name: claim-reading-under-frame
+  version: 1.1.1
+  supersedes: 1.1.0
+  status: draft_unverified
+  premise: >
+    Measure is prior to substance. A claim is what its terms permit, not what
+    its cadence suggests.
+  rule: "Separate frame from finding before responding to either."
+  invoke_when:
+    - claim is abstract, metaphorical, or aphoristic
+    - claim mixes observation with interpretation
+    - cadence is doing more work than the terms
+    - claim is being used as authority rather than as input
+    - a load-bearing word in the claim carries more than one sense
+
+# ----------------------------------------------------------------------------
+lineage:
+  branch_from: 1.1.0
+  does_not_supersede: [1.2.0, 1.2.1, 1.2.2, 1.2.3, 1.2.4, 1.2.5, 1.2.6]
+  reason: >
+    1.2.0 through 1.2.6 exist in the record as structure only. The
+    reconstruction carries 65 sentinels and a 246-line shortfall against the
+    858-line target, so 28.7% of that manifest's wording is not preserved. A
+    version built on that skeleton would inherit the hole while presenting as a
+    continuation. This version is therefore a branch from the last verified
+    body, and the 1.2.x line stays open.
+  cost: >
+    Everything 1.2.x added and the record does not preserve is absent here.
+    The lexicon is carried by name, kind and status; its definitions are
+    reproduced only where the record holds them.
+  reconcile_when: >
+    a copy of any 1.2.x manifest surfaces; diff it against
+    reconstruction/skill.v1.2.6.reconstructed.yaml
+
+authority:
+  root: recursive_reading
+  may_invoke: [base_procedure, self_with_stable_root]
+  may_not: [redefine_rationals, persist_beyond_session]
+
+# ----------------------------------------------------------------------------
+threads:
+  A:
+    name: root_reading
+    axis: bivalent
+    directions: [face_value, adversarial]
+    terminates_in: verdict
+  B:
+    name: root_re_conditional
+    axis: non_bivalent
+    state: intentional_agnostic
+    operation: differential_speculation
+    terminates_in: located_tension
+  differential:
+    rule: never_average
+    outcomes:
+      univocal:   {A: verdict,    B: no_tension}
+      located:    {A: verdict,    B: tension}
+      structural: {A: no_verdict, B: agnostic_holds}
+  why_two_axes: >
+    A and B sit on different axes, not opposite ends of one. A evaluates;
+    B refuses to. The differential therefore reports what the agnostic thread
+    sees that the evaluative thread structurally cannot.
+
+# ----------------------------------------------------------------------------
+boundaries:
+  segmentation:
+    defined_by: punctuation
+    cost: low
+    scope: local
+    marks:
+      ".": closure
+      ",": attachment
+      "?": request_not_claim
+      "!": emphasis_load
+      ";": unnamed_relation
+      ":": specification
+  governance:
+    defined_by: [context, textual_structure]
+    cost: high
+    scope: global
+    detector: null          # C3 — definition without mechanism
+  misalignment:
+    status: finding
+    meaning: a segment straddles a governance boundary
+    note: forbidding straddle would be a modeling error
+
+# ----------------------------------------------------------------------------
+statuses:
+  verified:      {citable: true,  test: "could name the measurement"}
+  supported:     {citable: true,  test: "evidence exists, alternatives survive"}
+  contested:     {citable: true,  test: "both sides nameable, neither wins"}
+  coherent:      {citable: false, test: "no test could refute", note: frame_not_finding}
+  not_supported: {citable: false, test: "mechanism wrong even if shape right"}
+  contradicted:  {citable: false, test: "evidence runs against"}
+  incoherent:    {citable: false, test: "terms cannot bear the claim"}
+  derived:       {citable: false, test: "implied by set, not stated", risk: laundering}
+  located:       {citable: false, test: "two readings survive; tension is the finding"}
+  no_status:     {citable: false, test: "ladder does not apply"}
+
+# ----------------------------------------------------------------------------
+sense_discipline:
+  premise: >
+    A load-bearing word may carry more than one sense. The fork is not a defect
+    in the claim; it is the term the claim left undetermined.
+  rule: "Name the sense before answering under it."
+  outcomes:
+    single:     {action: answer, note: no fork to declare}
+    forked:     {action: answer_per_sense, note: "an answer valid under one sense and invalid under another is two answers, not one contested answer"}
+    undeclared: {action: stop, note: "answering without naming the sense is the failure this block exists to prevent"}
+  test: >
+    Substitute each sense into the claim and ask whether the answer changes. If
+    it does, the fork is load-bearing and must be declared. If it does not, the
+    fork is decorative and may be dropped.
+  instance:
+    claim: "Water is left resting in the garden, what calls for more rain?"
+    term: calls_for
+    senses:
+      needs:   "the asker lacks something"
+      summons: "the asker is evoked by something already present"
+    under_needs: >
+      The rain fails. Rain on saturated ground is runoff, so more rain worsens
+      the condition it is asked to relieve.
+    under_summons: >
+      The rain holds. A cycle re-issues itself where a request is satisfied and
+      stops where it is not.
+    finding: >
+      The answer is valid in one sense and invalid in the other. Neither sense
+      was declared, so the question admits two answers and no single one.
+
+# ----------------------------------------------------------------------------
+answer_adequacy:
+  premise: >
+    A claim's status and its adequacy as an answer are different axes. The
+    status ladder labels the claim. It does not say whether the claim answers
+    the question asked.
+  rule: "Label the claim, then separately judge whether it answers."
+  axes:
+    status:   [verified, supported, contested, coherent, not_supported, contradicted, incoherent, derived, located, no_status]
+    adequacy: [answers, answers_adjacent, does_not_answer]
+  failure: >
+    Citing a Verified claim as an answer to a question it does not address. The
+    status is correct and the citation is wrong, and the ladder cannot see the
+    difference.
+  instance:
+    claim: "resting water evaporates, and evaporation is upstream of the rain cycle"
+    status: verified
+    adequacy: does_not_answer
+    why: "true of the cycle; does nothing for the garden asked about"
+  note: >
+    A true answer that does not help is not a refutation of the question. The
+    question asked what calls, not what helps. Keeping the two apart is the
+    whole of this block.
+
+# ----------------------------------------------------------------------------
+reading_economy:
+  premise: >
+    Competing readings of one sentence can be ranked by how much they import
+    from outside it.
+  rule: "Count the unstated facts a reading needs. Prefer the reading that imports fewest, and say the number."
+  instance:
+    reading_a:
+      text: "the dry ground beneath the water calls"
+      imports: ["the soil is dry", "the water sits on the surface rather than in it"]
+      count: 2
+    reading_b:
+      text: "the rain, having deposited and withdrawn, calls"
+      imports: []
+      count: 0
+    verdict: "reading_b preferred on economy; reading_a is not refuted, only more expensive"
+  note: >
+    Economy ranks readings. It does not establish truth. A cheap reading can be
+    false and an expensive one true. The count is a tiebreak, not a verdict.
+  correction: >
+    Recorded because this skill produced reading_a first and reading_b was
+    supplied by the caller. The expensive reading was not wrong; it answered a
+    question the sentence did not ask.
+
+# ----------------------------------------------------------------------------
+deleted_agent:
+  premise: >
+    Passive voice and nominalization delete the only agent in a sentence. The
+    deleted agent usually decides the answer.
+  rule: "Ask who was deleted, then note that restoring different agents yields different answers."
+  detector: "passive construction, or an action noun with no actor"
+  instance:
+    text: "Water is left resting in the garden"
+    deleted: the_depositor
+    candidates: [rain, gardener, previous_owner, no_one]
+    effect: >
+      Restoring rain makes the withdrawal the call. Restoring the gardener
+      makes the omission the call. The sentence does not choose between them.
+  relation_to: absence_blindness
+  distinction: >
+    absence_blindness is a missing fact. This is a grammatically deleted agent:
+    the fact is present in the syntax as a gap, not absent from the evidence.
+
+# ----------------------------------------------------------------------------
+rationals:
+  anchor: default_unappended_reasoning_modes
+  redefinable_from_inside: false
+  auditable_from_inside: false      # C2 — strength and cost are the same property
+  checks:
+    R1: {name: status_assigned, test: "every segment labelled, or explicit no_status"}
+    R2: {name: boundary_stated, test: "every answer names where it stops holding"}
+    R3: {name: frame_separated, test: "no unfalsifiable claim cited as evidence"}
+    R4: {name: reference_check,  test: "output points at objective, not prior output"}
+    R5: {name: sense_declared,   test: "every load-bearing word with more than one sense is named before the answer runs on it"}
+    R6: {name: adequacy_separated, test: "the answer states whether it addresses the question asked, on a line separate from the claim's status"}
+
+# ----------------------------------------------------------------------------
+termination:
+  motive: novelty
+  fast_path: hash_stability
+  comparison_set: null              # C1 — session DAG or full corpus?
+  rule: >
+    Stop when no novel content. If root is stable and a rational still fails,
+    the failure is in the rationals; escalate rather than loop.
+
+# ----------------------------------------------------------------------------
+measure:
+  premise: lexicographic_ordering
+  components: [pending, located]
+  rank: [pending, located]
+  establishes: [drain_termination, real_transition_modelled]
+  withholds: [located_unbounded, p_zero_fiber_ungoverned, open_process_termination]
+  located_regime: "p = 0, l free — outside the measure's reach"
+  residual: [X9, X10]
+
+# ----------------------------------------------------------------------------
+retention:
+  scope: session
+  unit: time_frame
+  overflow:
+    trigger: time_frame > retention_cap
+    authority_moves_to: caller
+    caller_appends: stateless_sessionless_store
+    effect: restructure_active_memory
+    direction: outward
+    capacity: bidirectional
+  guarantee: "store cannot hold authority: it has no container for it"
+
+# ----------------------------------------------------------------------------
+principle:
+  commensuration_refusal:
+    statement: "Non-commensurable quantities are ranked, never summed."
+    instances:
+      - {site: differential, ranks: [thread_A, thread_B],       refuses: midpoint}
+      - {site: boundaries,   ranks: [segmentation, governance], refuses: equivalence}
+      - {site: measure,      ranks: [pending, located],         refuses: sum}
+      - {site: answer_adequacy, ranks: [status, adequacy],      refuses: collapse}
+    note: >
+      Lexicographic order is the general form; the measure is its only
+      mechanically checkable instance.
+
+# ----------------------------------------------------------------------------
+lexicon:
+  note: >
+    Carried by reference from the 1.2.x line. Definitions are reproduced only
+    where the record preserves them; the rest are named and left open. See
+    reconstruction/RECONSTRUCTION.md section 3.
+  entry_schema: [term, pos, pronunciation, definition, expanded, defining_feature, distinction_from, not_this, nearest_existing_phrase, why_insufficient, usage, provenance, status, added_in, added_by, cites]
+  admission_tests:
+    condition: "Can the system be said to be in it or out of it at a time?"
+    residue:   "Can it be pointed at after the process that produced it has finished?"
+    relation:  "Does it require two things, belong to neither, and end when either is removed?"
+  terms:
+    apondiroum:
+      kind: condition
+      added_in: 1.2.2
+      status: coherent
+      definition: "The condition in which a process remains internally correct while the frame that made its correctness meaningful has shifted beneath it."
+      definition_fidelity: near_whole
+      defining_feature: undetectability_from_within
+      not_this: [failure, error, ambiguity]
+      open: [pos, pronunciation, expanded, nearest_existing_phrase, why_insufficient, usage, one_of_six_distinctions]
+    tocelco:
+      kind: residue
+      added_in: 1.2.3
+      status: null            # field not recovered; not the same as no_status
+      definition: null        # not recovered
+      defining_feature: survival_of_a_complete_resolution
+      open: [definition, distinction_from, not_this, usage, and_eleven_more]
+    beshnala:
+      kind: relation
+      added_in: 1.2.5
+      status: null            # field not recovered
+      definition: null        # not recovered
+      recovered_line: "the only kind in the record that is not about an artifact"
+      open: [definition, and_thirteen_more]
+
+not_recovered:
+  note: >
+    Keys the 1.2.x record names but whose bodies it does not preserve. Listed so
+    their absence is visible rather than silent.
+  keys: [conformance, defects, open_sub_questions]
+  also: "seven further top-level keys the record never names"
+
+# ----------------------------------------------------------------------------
+artifacts:
+  - {id: A1, lang: tla+,   path: artifacts/DualThreadReading.tla,    carries: [lifecycle, overflow, safety, liveness], mechanism: temporal_logic, verified: false, patch: {finding: F13, applied: true, path: patched/artifacts/DualThreadReading.tla, toolchain_confirmed: false}}
+  - {id: A2, lang: quint,  path: artifacts/dual_thread_reading.qnt,  carries: [executable_model, sink_invariant, store_bound], mechanism: simulation, verified: false, patch: {finding: F12, applied: true, path: patched/artifacts/dual_thread_reading.qnt, toolchain_confirmed: false}}
+  - {id: A3, lang: alloy,  path: artifacts/dual_thread_reading.als,  carries: [dag, dedup, boundary_misalignment], mechanism: model_finding, verified: false}
+  - {id: A4, lang: lean4,  path: artifacts/Status.lean,              carries: [status_lattice, citability, sink_preservation], mechanism: dependent_types, verified: false}
+  - {id: A5, lang: coq,    path: artifacts/Linearity.v,              carries: [node_linearity], mechanism: structural_induction, verified: false}
+  - {id: A6, lang: agda,   path: artifacts/Termination.agda,         carries: [well_founded_termination], mechanism: totality_checking, verified: false}
+  - {id: A7, lang: dafny,  path: artifacts/Overflow.dfy,             carries: [overflow_contract, capacity_adjustment], mechanism: contract_verification, verified: false}
+  - {id: A8, lang: rust,   path: artifacts/authority.rs,             carries: [linear_authority, structural_acyclicity, structural_dedup], mechanism: ownership, verified: false}
+  - {id: A9, lang: python, path: artifacts/reference.py,             carries: [executable_spec], mechanism: reference, verified: false}
+  - {id: A10, lang: python, path: tests/test_reference.py,           carries: [property_tests], mechanism: hypothesis, verified: false}
+
+patch_log:
+  F13:
+    file: DualThreadReading.tla
+    defect: "Check was the only action with no UNCHANGED clause; seven non-phase variables unconstrained; none of the three safety invariants inductive"
+    fix: "one UNCHANGED clause over dag, pending, located, timeFrame, retentionCap, governor, rootHash"
+    size: "4,287 -> 4,967 bytes"
+    confirmed: false
+  F12:
+    file: dual_thread_reading.qnt
+    defect: "seven phases declared, two transitions wired; Differential, Check, Overflow, Done unreachable; deadlock at Link"
+    fix: "added read, link, check; differential guard moved Read -> Differential; step extended"
+    size: "1,974 -> 4,314 bytes"
+    confirmed: false
+  unconfirmed_note: >
+    Neither patch has been checked by its own toolchain. No TLC, Quint, Dafny,
+    Agda, Lean, Coq or rustc was available. Both are source-level corrections
+    with the reasoning stated inline.
+
+# ----------------------------------------------------------------------------
+conflicts:
+  X1:  {status: open,   about: acyclicity,   detail: "checked invariant (TLA+/Alloy) vs structural guarantee (Rust) vs insertion precondition (Python)"}
+  X2:  {status: open,   about: dedup,        detail: "four mechanisms; only Rust's is load-bearing for termination"}
+  X3:  {status: open,   about: termination,  detail: "fairness liveness vs measure decrease vs hash stability may disagree"}
+  X4:  {status: open,   about: explosion_bound, detail: "Coq bounds nodes only; edge bound under fan-out unstated"}
+  X5:  {status: open,   about: citability,   detail: "coherent is load-bearing and non-citable"}
+  X6:  {status: open,   about: store_authority, detail: "four positions, not two: Dafny reachable by design, TLA+ reachable by defect, Quint vacuous, Python unreachable by omission"}
+  X7:  {status: premised, about: agda_measure, premise: lexicographic_ordering, residual: X9}
+  X8:  {status: closed, about: erase_vs_filter, detail: "filter is normative; erase sound only under Nodup; TLA+/Quint agree with filter"}
+  X9:  {status: open,   about: secondary_component_governance, detail: "second component never governs; the one candidate regime is p = 0, which the measure cannot govern"}
+  X10: {status: open,   about: rank_justification, detail: "pending primary is assumed, not derived; inverting the rank governs drift and leaves the drain ungoverned"}
+  X11: {status: open,   about: status_adequacy, detail: "the ladder labels claims; nothing in it labels answers. A Verified claim can fail as an answer and the ladder records no such failure"}
+
+design_conflicts:
+  C1: {status: open, about: novelty_comparison_set}
+  C2: {status: open, about: external_anchor_unauditable}
+  C3: {status: open, about: governance_boundary_detector}
+  C4: {status: open, about: frame_capture}
+  C5: {status: open, about: absence_blindness}
+  C6: {status: open, about: reopening_located_tension}
+
+# ----------------------------------------------------------------------------
+failure_modes:
+  explosion:           {repair: "segment, do not multiply marks"}
+  self_reference:      {repair: "fix R1-R4 before the loop starts"}
+  laundering:          {repair: "label Derived at creation"}
+  frame_capture:       {repair: "periodic external reference check"}
+  absence_blindness:   {repair: "absence sweep over load-bearing claims only"}
+  apophenia:           {repair: "state the relation and its evidence, or downgrade to hypothesis"}
+  absence_inflation:   {repair: "test whether any present claim depends on the gap"}
+  sense_laundering:    {repair: "name the sense in the answer, not after it"}
+  adequacy_conflation: {repair: "state the claim's status and its adequacy on two lines, never one"}
+
+# ----------------------------------------------------------------------------
+provenance:
+  v1_1_1:
+    date: 2026-12-16
+    source: "session exchange on the garden and rain claim"
+    added: [lineage, sense_discipline, answer_adequacy, reading_economy, deleted_agent, lexicon, not_recovered, patch_log, R5, R6, X11, sense_laundering, adequacy_conflation]
+    changed: [skill.version, skill.invoke_when, artifacts.patch, conflicts.X6, principle.commensuration_refusal]
+    unchanged: "every other 1.1.0 block is carried verbatim"
+    basis: "the exchange itself; no external source was consulted"
+    not_claimed: >
+      No new artifact was verified. No toolchain was run. The two patches remain
+      source-level corrections only.

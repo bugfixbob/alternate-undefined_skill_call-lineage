@@ -1,0 +1,638 @@
+# ============================================================================
+# claim-reading-under-frame — skill manifest
+# Repository: undefined_skill_call
+# Version 1.2.3 — lexicon gains a second term. 1.2.0 adopted every R1 and R2
+# resolution from CONFLICTS_SOLVE.md; 1.2.1 recorded A9 conformance; 1.2.2 added
+# the lexicon; 1.2.3 adds tocelco.
+# ============================================================================
+
+skill:
+  name: claim-reading-under-frame
+  version: 1.2.3
+  supersedes: [1.1.0, 1.2.0, 1.2.1, 1.2.2]
+  status: draft_partially_resolved
+  premise: >
+    Measure is prior to substance. A claim is what its terms permit, not what
+    its cadence suggests.
+  rule: "Separate frame from finding before responding to either."
+  invoke_when:
+    - claim is abstract, metaphorical, or aphoristic
+    - claim mixes observation with interpretation
+    - cadence is doing more work than the terms
+    - claim is being used as authority rather than as input
+
+# ----------------------------------------------------------------------------
+resolution_state:
+  adopted: 10               # R1 reframe + R2 decide — the manifest now declares these
+  pending_construction: 12  # R3 construct — artifact change specified, not applied
+  blocked: 1                # R4 — C2
+  no_action: 2              # X7 premised, X8 closed
+  total: 25
+  note: >
+    Adopting a resolution does not change an artifact. It converts a conflict
+    into a conformance gap: the manifest now says which behaviour is
+    normative, and the artifacts still behave as they did in 1.1.0. See
+    `conformance`. X13 and X14 are R2 decisions whose consequences are also
+    pending constructions on A9; they are counted once, under R2.
+
+# ----------------------------------------------------------------------------
+authority:
+  root: recursive_reading
+  may_invoke: [base_procedure, self_with_stable_root]
+  may_not: [redefine_rationals, persist_beyond_session]
+
+# F1 — role versus capability. Resolves X6.
+authority_model:
+  role: governor
+  capability: Authority
+  relation: "role does not imply capability"
+  sites:
+    role_assignment:   {artifact: A7, mechanism: contract,  within_retention: Store, beyond_retention: Caller}
+    capability_holding: {artifact: A8, mechanism: ownership, holder: Authority, store: never}
+  note: >
+    A store may be designated the actor while holding no permission. A7 and
+    A8 both state this in comments; 1.1.0 did not record it. X14 follows: A9's
+    `governor` is a role, so "store" within retention does not contradict A8.
+
+# ----------------------------------------------------------------------------
+threads:
+  A:
+    name: root_reading
+    axis: bivalent
+    directions: [face_value, adversarial]
+    terminates_in: verdict
+  B:
+    name: root_re_conditional
+    axis: non_bivalent
+    state: intentional_agnostic
+    operation: differential_speculation
+    terminates_in: located_tension
+  differential:
+    rule: never_average
+    outcomes:
+      univocal:   {A: verdict,    B: no_tension}
+      located:    {A: verdict,    B: tension}
+      asymmetric: {A: no_verdict, B: tension}
+      structural: {A: no_verdict, B: no_tension}
+    resolves: [X12]
+    note: >
+      `asymmetric` is new in 1.2.0. A9 returns STRUCTURAL whenever A is
+      silent, so it reports "structural" for a case where B located a
+      tension — a tension the differential then fails to report. A4's
+      `outcome_exhaustive` proves three disjuncts and must gain a fourth.
+  why_two_axes: >
+    A and B sit on different axes, not opposite ends of one. A evaluates;
+    B refuses to. The differential therefore reports what the agnostic thread
+    sees that the evaluative thread structurally cannot.
+
+# ----------------------------------------------------------------------------
+boundaries:
+  segmentation:
+    defined_by: punctuation
+    cost: low
+    scope: local
+    emits: [nodes, relations]
+    splits: [".", ",", "?", "!", ";", ":"]
+    marks:
+      ".": closure
+      ",": attachment
+      "?": request_not_claim
+      "!": emphasis_load
+      ";": unnamed_relation
+    relations:
+      ":": specification
+    resolves: [X11]
+    note: >
+      `:` was a mark in 1.1.0. A specification relates two segments; it does
+      not terminate one. Splitting on it produced a node that was a fragment
+      of a specification rather than a claim. Removing it from `marks` alone
+      is NOT sufficient: "a: b" then collapses to a single node and the
+      relation is lost rather than represented. The relation must be emitted
+      as an edge, which A9's `segment() -> list[str]` cannot express.
+      Resolved in 1.2.1: `:` is a split but not a mark. It closes a node and
+      emits a relation edge. `segment_with_relations()` returns both;
+      `segment()` keeps its signature and drops the relation. See Q1.
+  governance:
+    defined_by: [context, textual_structure]
+    cost: high
+    scope: global
+    detector: term_predicate_incompatibility
+    detector_status: proposed_unverified
+    resolves: [C3]
+    note: >
+      A governance boundary is where a term carries incompatible predicates
+      in two segments. The detector is syntactic and will over-fire on
+      deliberate ambiguity — the case the skill exists to handle. Recorded as
+      proposed, not derived: no test establishes that it fires on real
+      boundaries and not on productive ambiguity.
+  misalignment:
+    status: finding
+    meaning: a segment straddles a governance boundary
+    note: forbidding straddle would be a modeling error
+
+# ----------------------------------------------------------------------------
+# F1 — citability split into two axes. Resolves X5.
+statuses:
+  verified:      {citable_as_evidence: true,  citable_as_frame: true,  test: "could name the measurement"}
+  supported:     {citable_as_evidence: true,  citable_as_frame: true,  test: "evidence exists, alternatives survive"}
+  contested:     {citable_as_evidence: true,  citable_as_frame: true,  test: "both sides nameable, neither wins"}
+  coherent:      {citable_as_evidence: false, citable_as_frame: true,  test: "no test could refute", note: frame_not_finding}
+  not_supported: {citable_as_evidence: false, citable_as_frame: false, test: "mechanism wrong even if shape right"}
+  contradicted:  {citable_as_evidence: false, citable_as_frame: false, test: "evidence runs against"}
+  incoherent:    {citable_as_evidence: false, citable_as_frame: false, test: "terms cannot bear the claim"}
+  derived:       {citable_as_evidence: false, citable_as_frame: false, test: "implied by set, not stated", risk: laundering}
+  located:       {citable_as_evidence: false, citable_as_frame: true,  test: "two readings survive; tension is the finding"}
+  no_status:     {citable_as_evidence: false, citable_as_frame: false, test: "ladder does not apply"}
+  citability_note: >
+    A frame is load-bearing and citable AS A FRAME. It is never citable as
+    evidence. This split must be enforced by type, not by convention: if it
+    is enforced by convention, X5 is worse resolved than left open, because
+    `coherent` becomes citable in a weaker sense — exactly the laundering
+    risk the original guard existed to prevent. A4 has one `citable` function
+    and does not yet distinguish the axes.
+
+# ----------------------------------------------------------------------------
+rationals:
+  anchor:
+    kind: postulate
+    name: default_unappended_reasoning_modes
+    redefinable_from_inside: false
+    auditable_from_inside: false
+    cost: "R1-R4 are checked against a referent that cannot be inspected from inside the session"
+    would_close: "a calibration corpus of adjudicated examples"
+    resolves: [C2]
+  checks:
+    R1: {name: status_assigned, test: "every segment labelled, or explicit no_status"}
+    R2: {name: boundary_stated, test: "every answer names where it stops holding"}
+    R3: {name: frame_separated, test: "no unfalsifiable claim cited as evidence"}
+    R4: {name: reference_check,  test: "output points at objective, not prior output"}
+
+# ----------------------------------------------------------------------------
+# F3 — proxy substitution. Resolves C1 and X3.
+termination:
+  motive: novelty
+  fast_path: hash_stability
+  fast_path_status: signal_not_verdict
+  comparison_set: session_dag
+  predicates:
+    repetition: "has this exact content appeared in the session"
+    discovery:  "does this introduce a term not present in the session"
+    advance:    "does this change a status already assigned"
+  degradation: "unreadable corpus -> no_status, never novel"
+  rule: >
+    Stop when no novel content. If root is stable and a rational still fails,
+    the failure is in the rationals; escalate rather than loop.
+  resolves: [C1, X3]
+  note: >
+    Novelty is session-relative. A claim novel to the session is not thereby
+    novel. This is weaker than 1.1.0 implied and is the correct strength.
+    X3 reduces here: fairness liveness, measure decrease, and hash stability
+    answer three different questions and cannot disagree. The only place a
+    proxy was read as a verdict was the fast path.
+
+# ----------------------------------------------------------------------------
+# F2 — measure scope. Resolves X9 and X10.
+measures:
+  drain:
+    components: [pending, located]
+    rank: [pending, located]
+    establishes: [drain_termination, real_transition_modelled]
+    withholds: [located_unbounded, p_zero_fiber_ungoverned, open_process_termination]
+  reading:
+    components: [located, pending]
+    rank: [located, pending]
+    establishes: [non_termination]
+    note: >
+      `located` grows under re-reading, so the measure there reports that the
+      reading is not a drain. That is the measure reporting its own limit,
+      not a defect.
+  premise: lexicographic_ordering
+  rank_is: process_relative
+  note: >
+    1.1.0 had one `measure` with `pending` primary and recorded the p = 0
+    fiber as a residual. 1.2.0 has two measures. The singular "the measure"
+    leaves the vocabulary; every artifact that refers to it must say which.
+
+located:
+  reopenable: when_pending_empty
+  regime: "p = 0"
+  resolves: [C6]
+  note: >
+    Reopening is unbounded, which is X9's finding restated as a permission.
+
+# ----------------------------------------------------------------------------
+retention:
+  scope: session
+  unit: time_frame
+  overflow:
+    trigger: time_frame > retention_cap
+    authority_moves_to: caller
+    caller_appends: stateless_sessionless_store
+    effect: restructure_active_memory
+    direction: outward
+    capacity: bidirectional
+    within_retention_governor: store
+    beyond_retention_governor: caller
+    resolves: [X14]
+  guarantee: "store cannot hold authority: it has no container for it"
+  note: >
+    X14: A9 defaults `governor` to "caller" and `overflow()` never assigns
+    "store", so the executable specification had already taken A8's side of
+    X6 without recording the choice. 1.2.0 sets the within-retention default
+    to "store", matching A7. A9 does not conform yet.
+
+# ----------------------------------------------------------------------------
+acyclicity:
+  normative: property
+  sites:
+    insertion:    {artifact: A9, mechanism: precondition, strength: runtime_rejection}
+    construction: {artifact: A8, mechanism: ownership,      strength: compile_time, conditional_on: D2}
+    model:        {artifacts: [A1, A3], mechanism: invariant, strength: checked}
+  resolves: [X1]
+  note: >
+    1.1.0 asked which mechanism is normative. The question is malformed: the
+    property is normative and three mechanisms enforce it at three sites. The
+    construction row is conditional on D2 — A8's check is `debug_assert!`,
+    which compiles out in release, so the middle row is not a guarantee in a
+    release build.
+
+edge_bound:
+  nodes: linear_in_marks
+  edges: quadratic
+  statement: "|E| <= |V|(|V|-1)/2"
+  condition: >
+    Store.insert accepts an arbitrary parent set; the bound is linear only if
+    fan-out is restricted to one parent per node, which no artifact imposes.
+  resolves: [X4]
+
+# ----------------------------------------------------------------------------
+principle:
+  commensuration_refusal:
+    statement: "Non-commensurable quantities are ranked, never summed."
+    instances:
+      - {site: differential, ranks: [thread_A, thread_B],       refuses: midpoint}
+      - {site: boundaries,   ranks: [segmentation, governance], refuses: equivalence}
+      - {site: measures,     ranks: [pending, located],         refuses: sum}
+    note: >
+      Lexicographic order is the general form; the measure is its only
+      mechanically checkable instance.
+
+# ----------------------------------------------------------------------------
+# Defined terms. A term enters this section only with its comparison set: the
+# existing words it must be distinguished from, or it is a synonym wearing a
+# new spelling. Provenance is recorded separately from definition, because a
+# constructed etymology is not evidence that the word names anything.
+lexicon:
+  apondiroum:
+    term: apondiroum
+    pos: noun (mass); plural apondiroums when counting instances
+    pronunciation: "/ə.ˈpɒn.dɪ.ruːm/"
+    definition: >
+      The condition of a process that continues to operate correctly under a
+      measure that no longer applies to it.
+    expanded: >
+      A state in which a system's internal rules are still being followed
+      exactly, its outputs are still internally valid, and the frame that gave
+      those rules their purpose has shifted — so correctness persists while
+      anchoring does not. The process is not broken. It is unmoored, and it
+      cannot detect this from inside, because the measure it would use to
+      check itself is the measure that drifted.
+    defining_feature: undetectability_from_within
+    distinction_from:
+      drift:          "names the movement of the frame, not the persistence of the process"
+      obsolescence:   "names the frame's death; apondiroum requires the process to still work"
+      anachronism:    "names a thing out of its time; apondiroum names a procedure out of its reference"
+      technical_debt: "names a cost deferred; apondiroum names a validity that no longer connects"
+      goodhart:       "names a measure corrupted by being targeted; apondiroum's measure is not gamed, only unmoored"
+    not_this:
+      failure: "failure is detectable by the system's own measures"
+      error: "an error deviates from the rule; apondiroum adheres perfectly to a rule whose reference moved"
+      ambiguity: "ambiguity holds several readings; apondiroum holds one, confidently, past its warrant"
+    nearest_existing_phrase: "still correct, no longer relevant"
+    why_insufficient: >
+      The phrase is a sentence, not a concept, and does not distinguish the
+      case where the irrelevance is undetectable from within.
+    usage:
+      - "The conformance checks all pass and none of the artifacts are verified — that gap is an apondiroum, not a bug."
+      - "After the manifest changed, the test suite entered apondiroum: every assertion still held, and two of them now certified the wrong behaviour."
+      - "He wasn't wrong, he was in apondiroum — he applied the right law to the wrong layer and had no instrument that could tell him so."
+    provenance:
+      construction: "a- (without) + pondus (weight, measure) + -iroum (continuing state)"
+      attested: false
+      note: >
+        The etymology is constructed, not attested. It is recorded so the word
+        is legible, not as a claim of lineage.
+    status:
+      definition: coherent
+      novelty_claim: coherent
+      attestation: no_status
+      note: >
+        No status on whether the term already exists in any language or
+        corpus: not checked, and the 2027-01-02 no-fetch constraint holds.
+    added_in: 1.2.2
+    added_by: user_request
+    cites: [D7_withdrawn, apondiroum_instance_1]
+
+  tocelco:
+    term: tocelco
+    pos: noun (count); plural tocelcos
+    pronunciation: "/tə.ˈtʃɛl.koʊ/"
+    definition: >
+      The part of a problem that survives its own resolution — the residue a
+      decision relocates rather than removes.
+    expanded: >
+      A resolution can be genuinely complete and still leave something behind.
+      When a conflict is closed by moving its cost rather than eliminating it,
+      the closure is real: the conflict is no longer open, the manifest is
+      consistent, and the residue sits somewhere the resolution did not look.
+      A tocelco is that residue. It is not a failure of the resolution and not
+      an unfinished part of it; it is what finishing left.
+    defining_feature: survives_a_complete_resolution
+    distinction_from:
+      residual:        "names what is left over; does not require that a resolution produced it"
+      technical_debt:  "names a cost deferred with interest; a tocelco is present, not deferred, and carries no schedule"
+      side_effect:     "names a new consequence of an action; a tocelco is a surviving part of the original problem"
+      externality:     "names a cost borne by a third party; a tocelco is borne by the same system that resolved"
+      loose_end:       "names incompleteness; a tocelco presupposes the work was finished"
+      trade_off:       "names a chosen exchange; a tocelco is unchosen and usually unrecorded"
+    not_this:
+      failure: "a failed resolution leaves the conflict open; a tocelco leaves it closed"
+      oversight: "an oversight is a missed step; a tocelco follows from a step that was taken"
+      remainder: "a remainder is defined against an operation; a tocelco is defined against a decision"
+    nearest_existing_phrase: "we solved it, but the cost moved"
+    why_insufficient: >
+      The phrase is a sentence, not a concept, and does not distinguish the
+      case where the moved cost is invisible precisely because the resolution
+      succeeded and stopped the search.
+    usage:
+      - "Q1 is closed and the loss is a tocelco: callers of segment() still cannot see relations, and no open question records it."
+      - "D6 is A7's tocelco — the contract was written, verified in prose, and returns 0 at cap == 1."
+      - "The '2' node is a tocelco of the mark law, not a defect in it."
+    provenance:
+      construction: "toccare (to touch, to leave a mark) + -elco (state suffix)"
+      attested: false
+      note: >
+        The etymology is constructed, not attested. Recorded for legibility,
+        not as a claim of lineage.
+    status:
+      definition: coherent
+      novelty_claim: coherent
+      attestation: no_status
+      note: >
+        No status on whether the term already exists in any language or
+        corpus: not checked, and the 2027-01-02 no-fetch constraint holds.
+    added_in: 1.2.3
+    added_by: user_request
+    cites: [Q1_resolved_in_1_2_1, D6, D7_withdrawn]
+
+# ----------------------------------------------------------------------------
+artifacts:
+  - {id: A1, lang: tla+,   path: artifacts/DualThreadReading.tla,    carries: [lifecycle, overflow, safety, liveness], mechanism: temporal_logic, verified: false}
+  - {id: A2, lang: quint,  path: artifacts/dual_thread_reading.qnt,  carries: [executable_model, sink_invariant, store_bound], mechanism: simulation, verified: false}
+  - {id: A3, lang: alloy,  path: artifacts/dual_thread_reading.als,  carries: [dag, dedup, boundary_misalignment], mechanism: model_finding, verified: false}
+  - {id: A4, lang: lean4,  path: artifacts/Status.lean,              carries: [status_lattice, citability, sink_preservation], mechanism: dependent_types, verified: false}
+  - {id: A5, lang: coq,    path: artifacts/Linearity.v,              carries: [node_linearity], mechanism: structural_induction, verified: false}
+  - {id: A6, lang: agda,   path: artifacts/Termination.agda,         carries: [well_founded_termination], mechanism: totality_checking, verified: false}
+  - {id: A7, lang: dafny,  path: artifacts/Overflow.dfy,             carries: [overflow_contract, capacity_adjustment], mechanism: contract_verification, verified: false}
+  - {id: A8, lang: rust,   path: artifacts/authority.rs,             carries: [linear_authority, structural_acyclicity, structural_dedup], mechanism: ownership, verified: false}
+  - {id: A9, lang: python, path: artifacts/reference.py,             carries: [executable_spec], mechanism: reference, verified: false}
+  - {id: A10, lang: python, path: tests/test_reference.py,           carries: [property_tests], mechanism: hypothesis, verified: false}
+
+# ----------------------------------------------------------------------------
+# Adopting a resolution does not change an artifact. Every entry here is a
+# place where the artifact still behaves as it did in 1.1.0 and the manifest
+# now says otherwise. These are not conflicts: the manifest is normative and
+# the artifact is non-conforming. Recorded so the gap is visible rather than
+# assumed closed.
+conformance:
+  A4:
+    gap: "Outcome has three constructors; manifest declares four. `citable` is one function; manifest declares two axes."
+    pending: [X5, X12]
+    change: "add `asymmetric`; extend outcome_exhaustive to four disjuncts; split citable into citable_as_evidence and citable_as_frame"
+  A5:
+    gap: "nodes_linear_in_marks is false under its own type: Segment admits marks = [], so two empty segments give 2 <= 1."
+    pending: [D1, X4]
+    change: "add a non-empty hypothesis, or restate as node_count <= total_marks + count_empty; add the edge-bound note"
+  A7:
+    gap: "StoreGovernsOnlyWithinRetention is unprovable as stated against A8's capability claim."
+    pending: [X6]
+    change: "restate against role/capability; the lemma is then trivially true and says less"
+  A8:
+    gap: "acyclicity is debug_assert!-only; the doc comment calls it a guarantee."
+    pending: [D2]
+    change: "return Result, or state in the comment that the guarantee is debug-only"
+  A9:
+    gap: none
+    status: conforming
+    resolved_in: 1.2.1
+    pending: []
+    change: >
+      X11: `:` removed from MARKS, added to RELATIONS, and made a split;
+      `segment_with_relations()` emits (left, right, kind) edges and
+      `segment()` wraps it, so the signature is unchanged and the relation is
+      represented. X12: `Outcome.ASYMMETRIC` added; `differential()` returns it
+      when A is silent and B located a tension. X13: `adjust()` implements
+      A7's bidirectional `Adjust`; `overflow()` calls it. X14: `governor`
+      defaults to "store"; `overflow()` sets "caller" only beyond retention.
+      F1: citability split into `is_citable` (evidence) and
+      `is_citable_as_frame` (frame).
+    residual: >
+      The left operand of a specification is still not a standalone claim:
+      "the mechanism is absent:" remains a fragment. The relation is now
+      represented; the fragment is not thereby a claim. No status on whether
+      it should be.
+  A10:
+    gap: >
+      Two of nine properties now FAIL against the conforming A9, and a third
+      cannot detect the change. test_nodes_linear_in_marks fails because its
+      bound uses MARKS, which no longer contains ":"; minimal counterexample
+      segment(":a") -> 2 nodes against a bound of 1. test_overflow_moves_
+      authority_outward fails because capacity now halves: 50 > 100 is false.
+      test_differential_never_averages draws `a: bool`, so ASYMMETRIC is
+      unreachable and the assertion tuple omits it.
+    pending: [D3, D4, D5]
+    change: "see each entry; D4's exact law is nodes = splits + 1 - [last char in SPLITS], verified over 19,608 exhaustive cases"
+
+# ----------------------------------------------------------------------------
+conflicts:
+  X1:  {class: R2, status: adopted, about: acyclicity, resolution: "property is normative; three sites, three mechanisms"}
+  X2:  {class: R1, status: adopted, about: dedup, resolution: "count is three, not four; the termination claim is withdrawn as unestablished"}
+  X3:  {class: R1, status: adopted, about: termination, resolution: "reduces to C1; the three mechanisms answer three questions"}
+  X4:  {class: R3, status: adopted, about: explosion_bound, resolution: "edge bound is quadratic", artifact_pending: A5}
+  X5:  {class: R3, status: adopted, about: citability, resolution: "citability split into evidence and frame", artifact_pending: A4}
+  X6:  {class: R2, status: adopted, about: store_authority, resolution: "role versus capability"}
+  X7:  {class: none, status: premised, about: agda_measure, premise: lexicographic_ordering, residual: [X9, X10]}
+  X8:  {class: none, status: closed, about: erase_vs_filter, detail: "filter is normative; erase sound only under Nodup; TLA+/Quint agree with filter"}
+  X9:  {class: R1, status: adopted, about: secondary_component_governance, resolution: "located governs in the p = 0 fiber; the measure there establishes non-termination"}
+  X10: {class: R1, status: adopted, about: rank_justification, resolution: "the rank is process-relative, not assumed"}
+  X11: {class: R3, status: adopted, about: colon_as_boundary_mark, resolution: "colon is a relation, not a mark", artifact_pending: A9, caveat: "removing it from marks alone loses the relation; see Q1"}
+  X12: {class: R3, status: adopted, about: differential_structural_semantics, resolution: "fourth outcome `asymmetric`", artifact_pending: [A4, A9, A10]}
+  X13: {class: R2, status: adopted, about: capacity_direction, resolution: "the contract is normative; A9 must implement halving", artifact_pending: A9}
+  X14: {class: R2, status: adopted, about: governor_default, resolution: "within-retention governor is store", artifact_pending: A9}
+
+design_conflicts:
+  C1: {class: R3, status: adopted, about: novelty_comparison_set, resolution: "session_dag; three predicates; degradation clause"}
+  C2: {class: R4, status: blocked, about: external_anchor_unauditable, resolution: "recorded as a postulate", would_close: "a calibration corpus of adjudicated examples"}
+  C3: {class: R3, status: adopted_proposed, about: governance_boundary_detector, resolution: "term_predicate_incompatibility", detector_status: proposed_unverified}
+  C4: {class: R1, status: adopted, about: frame_capture, resolution: "recorded post hoc, not detected"}
+  C5: {class: R3, status: adopted_proposed, about: absence_blindness, resolution: "absence sweep over citable claims", artifact_pending: SKILL.md}
+  C6: {class: R1, status: adopted, about: reopening_located_tension, resolution: "reopenable when pending is empty"}
+
+defects:
+  D1: {class: R3, status: pending_construction, artifact: A5, defect: "nodes_linear_in_marks is false under its own type", fix: "non-empty hypothesis, or restate with count_empty"}
+  D2: {class: R3, status: pending_construction, artifact: A8, defect: "acyclicity is debug_assert!-only; compiled out in release", fix: "return Result, or state the guarantee is debug-only"}
+  D3: {class: R3, status: failing, artifact: A10, defect: "test_overflow_moves_authority_outward is half-vacuous", observed: "now fails outright: asserts cap grows, cap halves (50 vs 100)", fix: "construct with governor=store; assert cap halves; add a within-retention case"}
+  D4: {class: R3, status: failing, artifact: A10, defect: "test_nodes_linear_in_marks cannot detect an overcount", observed: "now fails: bound uses MARKS, which excludes \":\"; segment(\":a\") -> 2 > 1", fix: "assert the exact law over SPLITS"}
+  D5: {class: R3, status: pending_construction, artifact: A10, defect: "Outcome.STRUCTURAL is unreachable in the test suite", fix: "draw from one_of(none, booleans); add the asymmetric case"}
+  D6: {class: R3, status: discovered, artifact: A7, defect: "Adjust(cap, d) returns 0 when cap == 1 and d == 0, violating Restructure's `ensures newCap > 0`", observed: "1 of 820 sampled (cap, d) pairs; found by implementing the contract in A9", fix: "add `requires cap >= 2`, or clamp to 1; A9 clamps and records the divergence"}
+
+# ----------------------------------------------------------------------------
+findings:
+  F1: {name: role_versus_capability, collapses: [X5, X6, X14], status: coherent, note: "a single boolean where two are needed; the schema defect, not the reasoning"}
+  F2: {name: measure_scope,          collapses: [X9, X10, C6], status: coherent, note: "supported by A6's own limits section"}
+  F3: {name: proxy_substitution,     collapses: [X3, C1],      status: coherent}
+  F4: {name: reference_versus_contract, collapses: [X11, X13, D4], status: supported, note: "three executed observations"}
+
+# ----------------------------------------------------------------------------
+failure_modes:
+  explosion:         {repair: "segment, do not multiply marks"}
+  self_reference:    {repair: "fix R1-R4 before the loop starts"}
+  laundering:        {repair: "label Derived at creation"}
+  frame_capture:     {repair: record_post_hoc, resolves: C4, note: "1.1.0 said 'periodic external reference check', which presumes C2's anchor and cannot run"}
+  absence_blindness: {repair: "absence sweep over citable claims only", resolves: C5, note: "1.1.0 said 'load-bearing claims'; the set has no load-bearing predicate — F1's second axis"}
+  apophenia:         {repair: "state the relation and its evidence, or downgrade to hypothesis"}
+  absence_inflation: {repair: "test whether any present claim depends on the gap"}
+
+# ----------------------------------------------------------------------------
+# Discovered while writing 1.2.0. Not resolved here.
+open_sub_questions:
+  Q1:
+    about: X11
+    question: >
+      Removing `:` from `marks` collapses "a: b" into one node and loses the
+      relation rather than representing it. Emitting the relation as an edge
+      requires `segment()` to return nodes AND relations, which changes its
+      signature and every caller. Is the relation worth a signature change,
+      or is a colon-bearing segment better modelled as one node whose
+      internal structure is unrepresented?
+    status: resolved_in_1.2.1
+    resolution: >
+      Neither horn. The signature is preserved and the relation is
+      represented: `segment_with_relations()` returns (nodes, relations) and
+      `segment()` wraps it, returning nodes only. `:` is a split but not a
+      mark — it closes a node and emits an edge. The cost is that callers of
+      `segment()` still cannot see relations; the loss is relocated, not
+      removed, and is now named rather than hidden.
+  Q2:
+    about: X5
+    question: >
+      `located` is assigned citable_as_frame: true. A located tension is the
+      procedure's output, not a lens that structures interpretation. Is the
+      frame axis the right place for it, or does the table need a third
+      predicate — reportable — distinct from citable?
+    status: open
+  Q3:
+    about: X13
+    question: >
+      Adopting the contract as normative makes A9 non-conforming by
+      declaration rather than by defect. Is a manifest that declares a
+      contract its reference does not implement better or worse than one that
+      declares the subset and says so?
+    status: open
+
+# ----------------------------------------------------------------------------
+resolution_log:
+  from: 1.1.0
+  to: 1.2.0
+  changes:
+    - "authority_model added: role versus capability (X6, F1)"
+    - "differential.outcomes: fourth outcome `asymmetric` (X12)"
+    - "boundaries: colon moved from marks to relations (X11)"
+    - "statuses: citability split into evidence and frame (X5, F1)"
+    - "rationals.anchor: recorded as a postulate with its cost (C2)"
+    - "termination: comparison_set session_dag, three predicates, degradation clause (C1)"
+    - "termination: X3 reduced to C1 and recorded as a reduction (X3, F3)"
+    - "measure replaced by measures: drain and reading (X9, X10, F2)"
+    - "located: reopenable when pending is empty (C6)"
+    - "retention.overflow: within-retention governor is store (X14)"
+    - "acyclicity: property normative, three sites (X1)"
+    - "edge_bound: quadratic (X4)"
+    - "governance.detector: term_predicate_incompatibility, proposed (C3)"
+    - "failure_modes: frame_capture repair downgraded to record_post_hoc (C4)"
+    - "failure_modes: absence sweep scope narrowed to citable claims (C5)"
+    - "conformance section added: six artifacts deviate from the adopted manifest"
+    - "defects section added: D1-D5, absent from 1.1.0"
+    - "findings section added: F1-F4"
+    - "open_sub_questions added: Q1-Q3, discovered while writing this version"
+  unchanged:
+    - "premise, rule, invoke_when"
+    - "authority root and its may/may_not lists"
+    - "threads A and B, and why_two_axes"
+    - "principle.commensuration_refusal"
+    - "artifacts table: ten artifacts, all verified: false"
+    - "X7 premised, X8 closed"
+
+# ----------------------------------------------------------------------------
+# 1.2.0 -> 1.2.1. Normative content is unchanged except one clarification;
+# everything else is bookkeeping that would otherwise make the manifest lie.
+patch_log:
+  from: 1.2.0
+  to: 1.2.1
+  normative:
+    - "boundaries.segmentation.splits added: `:` is a split but not a mark (clarifies `emits`, does not decide anything new)"
+  bookkeeping:
+    - "conformance.A9: gap -> none, status conforming"
+    - "conformance.A10: two of nine properties now fail; recorded with counterexamples"
+    - "defects.D3, D4: pending_construction -> failing, with the observed failure"
+    - "defects.D6 added: A7's Adjust violates its own postcondition at cap == 1"
+    - "open_sub_questions.Q1: open -> resolved_in_1.2.1"
+  conformance_state:
+    conforming: [A9]
+    non_conforming: [A4, A5, A7, A8, A10]
+    unverified_for_toolchain: [A1, A2, A3, A4, A5, A6, A7, A8, A9, A10]
+  note: >
+    A9 conforms to 1.2.1 and is still `verified: false`: conformance is a
+    statement about the manifest, verification is a statement about the
+    toolchain. The two are independent and neither implies the other.
+
+# ----------------------------------------------------------------------------
+# 1.2.1 -> 1.2.2. Adds a lexicon. No normative content changes: nothing in
+# threads, boundaries, statuses, measures, retention or artifacts is touched.
+patch_log_1_2_2:
+  from: 1.2.1
+  to: 1.2.2
+  normative: []
+  additive:
+    - "lexicon section added, with one entry: apondiroum"
+    - "each entry carries its comparison set, its not_this list, and provenance separated from definition"
+  bookkeeping:
+    - "skill.version 1.2.1 -> 1.2.2"
+    - "skill.supersedes gains 1.2.1; skill.v1.2.1.yaml preserved"
+  conformance_state:
+    conforming: [A9]
+    non_conforming: [A4, A5, A7, A8, A10]
+    unverified_for_toolchain: [A1, A2, A3, A4, A5, A6, A7, A8, A9, A10]
+  note: >
+    A lexicon entry is not a finding. It records a distinction the manifest
+    will cite, and its novelty claim is `coherent` at best — nothing tests
+    that the word names something the comparison set does not already name.
+
+# ----------------------------------------------------------------------------
+# 1.2.2 -> 1.2.3. Adds one lexicon entry. No normative content changes.
+patch_log_1_2_3:
+  from: 1.2.2
+  to: 1.2.3
+  normative: []
+  additive:
+    - "lexicon.tocelco added, with its comparison set and not_this list"
+  bookkeeping:
+    - "skill.version 1.2.2 -> 1.2.3"
+    - "skill.supersedes gains 1.2.2; skill.v1.2.2.yaml preserved"
+  conformance_state:
+    conforming: [A9]
+    non_conforming: [A4, A5, A7, A8, A10]
+    unverified_for_toolchain: [A1, A2, A3, A4, A5, A6, A7, A8, A9, A10]
+  note: >
+    The lexicon now has two members. Two entries cannot show whether the
+    distinction_from bar prevents synonym accumulation or only documents it;
+    that remains untested.

@@ -1,0 +1,202 @@
+PORT RECORD: skill.v1.2.6-candidate -> skill.v1.2.7-candidate
+Generated 2026-12-16. Status: candidate. Not a recovered manifest.
+
+===============================================================================
+1. WHAT THIS IS
+===============================================================================
+
+1.2.7 is 1.2.6 plus four blocks that were written on the v1.1.1 branch and never
+integrated. The branch was created on the stated ground that the 1.2.x line was
+lost. That ground was false: skill.v1.2.0.yaml through skill.v1.2.5.yaml were on
+disk and readable. The branch is retired here, not because its content was wrong
+but because its reason for existing was.
+
+Measured:
+  skill.v1.1.1.yaml             20,082 bytes
+  skill.v1.2.6-candidate.yaml   43,331 bytes, 1,281 lines, 33 keys
+  skill.v1.2.7-candidate.yaml   57,583 bytes, 1,570 lines, 38 keys
+
+Line count is not a size measure here. 1.2.6 was re-serialized by a YAML dumper,
+so its lines are not comparable to 1.2.5's. Key count is the honest measure.
+
+===============================================================================
+2. WHAT WAS PORTED
+===============================================================================
+
+Four blocks, each changed on the way in. None was copied verbatim.
+
+sense_discipline
+  Ported as written. Added `repairs`, pointing at boundaries.governance.
+  Why: boundaries.governance records that its detector is syntactic and "will
+  over-fire on deliberate ambiguity - the case the skill exists to handle." This
+  block is that case's disposition. The two were written on different lines and
+  neither referenced the other. The manifest held a diagnosis and its cure in
+  separate files and could apply neither.
+
+answer_adequacy
+  Ported with one structural change. v1.1.1 restated the ten statuses as a flat
+  list under axes.status. Restating a governed enumeration in a second place is
+  the exact defect lexicon_kinds was created to prevent, so axes.status is now a
+  reference: source: statuses, must_equal: keys(statuses). No copy.
+  Added `widens`, recording that this block makes a claim carry three axes where
+  A4 implements one.
+  The three adequacy values are enumerated in v1.1.1 and none is defined. The
+  port supplies glosses for two, marked as the port's reading, and marks
+  answers_adjacent undefined_in_source rather than inventing a definition.
+
+reading_economy
+  Ported with a disambiguation. measures.reading already exists and is a process
+  measure over (located, pending). This block ranks competing interpretations of
+  one sentence. Two objects, one word. Added `disambiguation` stating that this
+  block is not a measure and does not enter `measures`.
+  Added `counting_procedure`, recording that the rule requires a count and gives
+  no procedure for producing one.
+
+deleted_agent
+  Ported as written. Added `not_a_failure_mode`, because its shape differs from
+  every failure_modes entry: those carry a `repair`, this carries a detector and
+  emits a set of candidate agents. It is a reading instrument, not a mode, and
+  must not be moved into failure_modes.
+  `relation_to: absence_blindness` was checked against the target block and
+  holds: absence_blindness is a missing fact, this is a grammatically deleted
+  agent - present in the syntax as a gap, not absent from the evidence.
+
+===============================================================================
+3. INTEGRATION CONFLICTS FOUND
+===============================================================================
+
+Three, all adopted.
+
+X15  R1  reading_name_collision
+     measures.reading is a process measure; reading_economy is a ranking rule
+     over interpretations. Both blocks existed before this port and neither
+     line could see the other.
+
+X16  R2  governance_over_fire
+     sense_discipline is the declared disposition for deliberate ambiguity; the
+     governance detector stays proposed_unverified. The block does not verify
+     the detector, it supplies the handling for its false positives.
+
+X17  R3  adequacy_as_third_axis
+     A claim now carries status, citability (two axes), and adequacy. A4
+     implements one `citable` boolean. conformance.A4.gap is extended and X17
+     added to its pending list. A4 was already non-conforming; its gap widens.
+
+F5 records the pattern behind X16: declared_repair_without_link.
+
+===============================================================================
+4. THE TALLY DEFECT (D9)
+===============================================================================
+
+resolution_state declared the same five numbers in 1.2.0, 1.2.1, 1.2.2, 1.2.3,
+1.2.4, 1.2.5 and 1.2.6: adopted 10, pending_construction 12, blocked 1,
+no_action 2, total 25. It was never recomputed.
+
+Measured entry counts across those versions:
+  1.2.0  14 conflicts + 6 design_conflicts + 5 defects = 25   declared 25
+  1.2.1  14 + 6 + 6 = 26                                      declared 25
+  1.2.2  14 + 6 + 6 = 26                                      declared 25
+  1.2.3  14 + 6 + 6 = 26                                      declared 25
+  1.2.4  14 + 6 + 6 = 26                                      declared 25
+  1.2.5  14 + 6 + 7 = 27                                      declared 25
+  1.2.6  14 + 6 + 7 = 27                                      declared 25
+
+The total was correct at 1.2.0 and stopped tracking when D6 was added at 1.2.1
+and D8 at 1.2.5. The breakdown was wrong even at 1.2.0: the counting rule is
+adopted = adopted/adopted_proposed without artifact_pending, pending =
+those with artifact_pending plus every defect, blocked = blocked, no_action =
+premised or closed. That rule reproduces 10/12/1/2 exactly at 1.2.0 and gives
+10/14/1/2 at 1.2.6. The declared 12 was five defects plus seven pending
+constructions; with seven defects it should have been fourteen.
+
+1.2.7 states the counting rule, derives the numbers from the blocks at build
+time, and asserts total == entry count. It also records the superseded declared
+values so the drift is visible rather than silently corrected.
+
+  declared in 1.2.7: adopted 12, pending_construction 16, blocked 1,
+                     no_action 3, total 32
+  entries:            17 conflicts + 6 design_conflicts + 9 defects = 32
+
+===============================================================================
+5. THE D7 TOMBSTONE
+===============================================================================
+
+D7 is referenced once, in lexicon.beshnala.usage: "D7 was withdrawn because the
+relation held." It is defined nowhere. 1.2.5 and 1.2.6 both carry the reference
+and neither carries the entry.
+
+1.2.7 adds a tombstone. It records that D7 was withdrawn and why, quotes the one
+line that survives, and marks the defect and artifact as unrecorded. What D7
+asserted is not reconstructed, because nothing in the manifest says what it was.
+The reference now closes; the claim remains lost.
+
+===============================================================================
+6. ABSORPTION ACCOUNTING
+===============================================================================
+
+v1.1.1 held 8 keys that 1.2.6 did not. Four are absorbed, four are dropped with
+named successors.
+
+  absorbed  sense_discipline, answer_adequacy, reading_economy, deleted_agent
+  dropped   lineage       -> superseded by patch_log_1_2_7.bookkeeping
+            measure       -> superseded by measures at 1.2.0
+            not_recovered -> superseded by the reconciliation and kind_tests
+            provenance    -> superseded by patch_log_*.build_provenance
+
+Nothing from the branch is dropped without a successor named in the patch log.
+
+===============================================================================
+7. WHAT WAS NOT DONE
+===============================================================================
+
+The six kind_tests sentinels are untouched. The reconciliation report derives all
+six cells, but a derivation is not a recovery, and inlining it would launder one
+as the other. They stay sentinels until the 1.2.6 manifest surfaces or the tests
+are run.
+
+No artifact was changed. A4 still implements one citable boolean. A9 still
+defaults governor to "caller". The F12 and F13 patches in patched/artifacts/ are
+source-level fixes that remain unvalidated: no TLC, Quint, or Rust toolchain run
+was performed for this version.
+
+The repository was not pushed. The GitHub token is read-only: repo creation,
+repo metadata, and file contents write all return 403. See the bundle README.
+
+===============================================================================
+8. STATUS LADDER
+===============================================================================
+
+Verified by direct read and set difference:
+  - 1.2.7 has 38 keys; all 33 keys of 1.2.6 are present
+  - 26 of 33 keys are byte-identical to 1.2.6
+  - 6 sentinels, all confined to kind_tests.matrix
+  - every X, C, D, F, Q reference resolves; none dangles
+  - resolution_state.total equals the entry count (32)
+  - the four ported blocks are present with the keys listed in section 2
+
+Supported:
+  - the counting rule in section 4. It reproduces the 1.2.0 breakdown exactly
+    and the 1.2.6 breakdown with the correct defect count. That it was the
+    author's rule is inferred from reproduction, not stated anywhere.
+
+Contested:
+  - whether answers_adjacent means "answers a neighbouring question" or
+    "answers partially". Q5. The enumeration cannot distinguish them.
+
+Derived:
+  - the six kind_tests cells, in the reconciliation report, not in this file.
+
+Not supported:
+  - any claim that A4, A5, A7, A8, or A10 now conform. None was touched.
+
+Contradicted:
+  - the v1.1.1 branch rationale. The 1.2.x line was not lost.
+
+===============================================================================
+9. FILES
+===============================================================================
+
+  skill.v1.2.7-candidate.yaml   the manifest
+  PORT_1.2.6_to_1.2.7.txt       this record
+  skill.v1.2.6-candidate.yaml   unchanged, preserved
+  skill.v1.1.1.yaml             unchanged, retired to a lineage note

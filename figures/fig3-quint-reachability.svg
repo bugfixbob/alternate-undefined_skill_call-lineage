@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="f3t f3d">
+<title id="f3t">Quint phase reachability before and after the F12 fix</title>
+<desc id="f3d">Before the fix only Segment, Read and Link were reachable, the model deadlocked at Link, and overflow and terminate were dead actions. After adding read, link and check, all seven phases are reachable.</desc>
+<rect width="1200" height="720" fill="#FAFAF9"/>
+
+<text x="64" y="56" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#78716C">FINDING F12 · QUINT</text>
+<text x="64" y="94" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="600" fill="#1C1917" letter-spacing="-0.5">The model deadlocked two phases before the end</text>
+<text x="64" y="120" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#57534E">dual_thread_reading.qnt · seven declared phases · two wired transitions · three missing actions</text>
+<line x1="64" y1="144" x2="1136" y2="144" stroke="#D6D3D1" stroke-width="1"/>
+
+<text x="64" y="196" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#B45309">BEFORE</text>
+<text x="64" y="216" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#57534E">2 transitions · 3 reachable phases</text>
+<rect x="64" y="234" width="520" height="36" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="64" y="234" width="4" height="36" fill="#047857"/>
+<text x="86" y="257" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Segment</text>
+<text x="274" y="257" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#047857">REACHABLE</text>
+<text x="566" y="257" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">init</text>
+<rect x="64" y="270" width="520" height="36" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="64" y="270" width="4" height="36" fill="#047857"/>
+<text x="86" y="293" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Read</text>
+<text x="274" y="293" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#047857">REACHABLE</text>
+<text x="566" y="293" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">segment</text>
+<rect x="64" y="306" width="520" height="36" fill="#FFFBEB" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="64" y="306" width="4" height="36" fill="#B45309"/>
+<text x="86" y="329" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Differential</text>
+<text x="274" y="329" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#B45309">UNREACHABLE</text>
+<text x="566" y="329" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">—</text>
+<rect x="64" y="342" width="520" height="36" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="64" y="342" width="4" height="36" fill="#047857"/>
+<text x="86" y="365" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Link</text>
+<text x="274" y="365" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#047857">REACHABLE</text>
+<text x="566" y="365" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">differential</text>
+<rect x="64" y="378" width="520" height="36" fill="#FFFBEB" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="64" y="378" width="4" height="36" fill="#B45309"/>
+<text x="86" y="401" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Check</text>
+<text x="274" y="401" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#B45309">UNREACHABLE</text>
+<text x="566" y="401" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">—</text>
+<rect x="64" y="414" width="520" height="36" fill="#FFFBEB" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="64" y="414" width="4" height="36" fill="#B45309"/>
+<text x="86" y="437" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Overflow</text>
+<text x="274" y="437" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#B45309">UNREACHABLE</text>
+<text x="566" y="437" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">—</text>
+<rect x="64" y="450" width="520" height="36" fill="#FFFBEB" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="64" y="450" width="4" height="36" fill="#B45309"/>
+<text x="86" y="473" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Done</text>
+<text x="274" y="473" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#B45309">UNREACHABLE</text>
+<text x="566" y="473" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">—</text>
+<text x="616" y="196" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#047857">AFTER</text>
+<text x="616" y="216" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#57534E">7 transitions · 7 reachable phases</text>
+<rect x="616" y="234" width="520" height="36" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="616" y="234" width="4" height="36" fill="#047857"/>
+<text x="638" y="257" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Segment</text>
+<text x="826" y="257" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#047857">REACHABLE</text>
+<text x="1118" y="257" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">init</text>
+<rect x="616" y="270" width="520" height="36" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="616" y="270" width="4" height="36" fill="#047857"/>
+<text x="638" y="293" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Read</text>
+<text x="826" y="293" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#047857">REACHABLE</text>
+<text x="1118" y="293" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">segment</text>
+<rect x="616" y="306" width="520" height="36" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="616" y="306" width="4" height="36" fill="#047857"/>
+<text x="638" y="329" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Differential</text>
+<text x="826" y="329" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#047857">REACHABLE</text>
+<text x="1118" y="329" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">read</text>
+<rect x="616" y="342" width="520" height="36" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="616" y="342" width="4" height="36" fill="#047857"/>
+<text x="638" y="365" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Link</text>
+<text x="826" y="365" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#047857">REACHABLE</text>
+<text x="1118" y="365" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">differential</text>
+<rect x="616" y="378" width="520" height="36" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="616" y="378" width="4" height="36" fill="#047857"/>
+<text x="638" y="401" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Check</text>
+<text x="826" y="401" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#047857">REACHABLE</text>
+<text x="1118" y="401" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">link</text>
+<rect x="616" y="414" width="520" height="36" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="616" y="414" width="4" height="36" fill="#047857"/>
+<text x="638" y="437" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Overflow</text>
+<text x="826" y="437" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#047857">REACHABLE</text>
+<text x="1118" y="437" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">overflow</text>
+<rect x="616" y="450" width="520" height="36" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/>
+<rect x="616" y="450" width="4" height="36" fill="#047857"/>
+<text x="638" y="473" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#1C1917">Done</text>
+<text x="826" y="473" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#047857">REACHABLE</text>
+<text x="1118" y="473" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#78716C" text-anchor="end">terminate</text>
+
+<line x1="64" y1="500" x2="1136" y2="500" stroke="#D6D3D1" stroke-width="1"/>
+
+<text x="64" y="528" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#B45309">WHAT THE ORIGINAL MODEL ESTABLISHED</text>
+<text x="64" y="554" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">storeBound and sinkInvariant were evaluated over two transitions. Check, Overflow and Done were unreachable,</text>
+<text x="64" y="574" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">so any conclusion drawn from this model about overflow, termination or store governance was drawn from a</text>
+<text x="64" y="594" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">model that could not reach the states in question. The deadlock sat at Link, one step past the differential.</text>
+
+<text x="64" y="632" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#047857">WHAT THE PATCH CHANGES</text>
+<text x="64" y="658" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">Three actions added — read (Read → Differential), link (Link → Check), check (Check → Read) — and the</text>
+<text x="64" y="678" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">differential guard moved from Read to Differential so the phase it was skipping is now traversed. No variable,</text>
+<text x="64" y="698" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">type or temporal property was altered. 1,974 → 4,314 bytes. Quint checker confirmation not available.</text>
+</svg>

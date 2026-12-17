@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="f2t f2d">
+<title id="f2t">The TLA+ Check action and its unconstrained variables, before and after the F13 fix</title>
+<desc id="f2d">Action graph of DualThreadReading.tla showing Check as the only action with no UNCHANGED clause. A seven-column grid shows each non-phase variable unconstrained before the fix and UNCHANGED after it.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#D6D3D1"/></marker></defs>
+<rect width="1200" height="720" fill="#FAFAF9"/>
+
+<text x="64" y="56" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#78716C">FINDING F13 · TLA+</text>
+<text x="64" y="94" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="600" fill="#1C1917" letter-spacing="-0.5">Check constrains nothing but the phase</text>
+<text x="64" y="120" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#57534E">DualThreadReading.tla · seven actions · one omits UNCHANGED for all seven non-phase variables</text>
+<line x1="64" y1="144" x2="1136" y2="144" stroke="#D6D3D1" stroke-width="1"/>
+
+<text x="64" y="176" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#78716C">ACTION GRAPH</text>
+
+<path d="M 732 250 L 732 200 L 268 200 L 268 246" fill="none" stroke="#D6D3D1" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="500" y="192" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#78716C">back edge</text>
+
+<rect x="64" y="250" width="112" height="46" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/><text x="120.0" y="277.0" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1C1917" text-anchor="middle">Segment</text>
+<rect x="212" y="250" width="112" height="46" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/><text x="268.0" y="277.0" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1C1917" text-anchor="middle">Read</text>
+<rect x="360" y="250" width="132" height="46" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/><text x="426.0" y="277.0" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1C1917" text-anchor="middle">Differential</text>
+<rect x="528" y="250" width="112" height="46" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/><text x="584.0" y="277.0" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1C1917" text-anchor="middle">Link</text>
+<rect x="676" y="250" width="112" height="46" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/><text x="732.0" y="277.0" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1C1917" text-anchor="middle">Check</text>
+<rect x="676" y="360" width="112" height="46" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/><text x="732.0" y="387.0" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1C1917" text-anchor="middle">Overflow</text>
+<rect x="836" y="360" width="112" height="46" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="1"/><text x="892.0" y="387.0" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1C1917" text-anchor="middle">Done</text>
+
+<line x1="176" y1="273" x2="208" y2="273" stroke="#D6D3D1" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="324" y1="273" x2="356" y2="273" stroke="#D6D3D1" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="492" y1="273" x2="524" y2="273" stroke="#D6D3D1" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="640" y1="273" x2="672" y2="273" stroke="#D6D3D1" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="732" y1="296" x2="732" y2="356" stroke="#B45309" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="788" y1="383" x2="832" y2="383" stroke="#D6D3D1" stroke-width="1.2" marker-end="url(#ah)"/>
+
+<path d="M 788 273 L 892 273 L 892 356" fill="none" stroke="#D6D3D1" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="900" y="300" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#78716C">Terminate</text>
+<text x="742" y="330" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#B45309">Overflow</text>
+
+<rect x="676" y="424" width="460" height="40" fill="#FFFBEB" stroke="#B45309"/>
+<text x="690" y="442" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1" fill="#B45309">0 OF 7 VARIABLES CONSTRAINED</text>
+<text x="690" y="457" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" fill="#57534E">Acyclic, AuthorityNotInStore, SinkInvariant all break here.</text>
+
+<text x="64" y="500" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#78716C">VARIABLE COVERAGE AT CHECK</text>
+
+<line x1="64" y1="518" x2="1136" y2="518" stroke="#D6D3D1" stroke-width="1"/>
+<text x="64" y="542" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#78716C">VARIABLE</text>
+<text x="239" y="542" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#1C1917" text-anchor="middle">dag</text>
+<text x="377" y="542" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#1C1917" text-anchor="middle">pending</text>
+<text x="515" y="542" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#1C1917" text-anchor="middle">located</text>
+<text x="653" y="542" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#1C1917" text-anchor="middle">timeFrame</text>
+<text x="791" y="542" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#1C1917" text-anchor="middle">retentionCap</text>
+<text x="929" y="542" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#1C1917" text-anchor="middle">governor</text>
+<text x="1067" y="542" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#1C1917" text-anchor="middle">rootHash</text>
+<line x1="64" y1="554" x2="1136" y2="554" stroke="#D6D3D1" stroke-width="1"/>
+
+<text x="64" y="580" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#B45309">BEFORE</text>
+<text x="239" y="580" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#B45309" text-anchor="middle">unconstrained</text>
+<text x="377" y="580" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#B45309" text-anchor="middle">unconstrained</text>
+<text x="515" y="580" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#B45309" text-anchor="middle">unconstrained</text>
+<text x="653" y="580" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#B45309" text-anchor="middle">unconstrained</text>
+<text x="791" y="580" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#B45309" text-anchor="middle">unconstrained</text>
+<text x="929" y="580" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#B45309" text-anchor="middle">unconstrained</text>
+<text x="1067" y="580" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#B45309" text-anchor="middle">unconstrained</text>
+<line x1="64" y1="592" x2="1136" y2="592" stroke="#D6D3D1" stroke-width="1"/>
+
+<text x="64" y="618" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.2" fill="#047857">AFTER</text>
+<text x="239" y="618" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#047857" text-anchor="middle">UNCHANGED</text>
+<text x="377" y="618" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#047857" text-anchor="middle">UNCHANGED</text>
+<text x="515" y="618" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#047857" text-anchor="middle">UNCHANGED</text>
+<text x="653" y="618" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#047857" text-anchor="middle">UNCHANGED</text>
+<text x="791" y="618" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#047857" text-anchor="middle">UNCHANGED</text>
+<text x="929" y="618" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#047857" text-anchor="middle">UNCHANGED</text>
+<text x="1067" y="618" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#047857" text-anchor="middle">UNCHANGED</text>
+<line x1="64" y1="630" x2="1136" y2="630" stroke="#D6D3D1" stroke-width="1"/>
+
+<text x="64" y="662" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">In TLA+ an unmentioned primed variable is unconstrained. The original Check therefore admitted a transition</text>
+<text x="64" y="682" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">setting all seven to arbitrary values, and none of the three stated safety invariants was inductive.</text>
+<text x="64" y="704" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#78716C">Patch: one UNCHANGED clause. 4,287 → 4,967 bytes. TLC confirmation not available in this environment.</text>
+</svg>

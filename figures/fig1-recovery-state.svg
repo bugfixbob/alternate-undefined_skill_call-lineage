@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="f1t f1d">
+<title id="f1t">Recovery state of the claim-reading-under-frame archive</title>
+<desc id="f1d">Version chain: 1.0.0 referenced only, 1.1.0 recovered verbatim at 22 files and 41608 bytes, 1.2.0 through 1.2.6 lost. A composition bar breaks the recovered bytes into root documents, formal artifacts, tests and scaffolding.</desc>
+<rect width="1200" height="780" fill="#FAFAF9"/>
+
+<text x="64" y="56" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="2.4" fill="#78716C">RECOVERY STATE</text>
+<text x="64" y="94" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="30" font-weight="600" fill="#1C1917" letter-spacing="-0.6">claim-reading-under-frame</text>
+<text x="64" y="120" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#57534E">Archive identity and version chain · ledger 2026-12-16 · aggregate sha256 40d61688…b20ba</text>
+<line x1="64" y1="144" x2="1136" y2="144" stroke="#D6D3D1" stroke-width="1"/>
+
+<text x="64" y="176" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#78716C">VERSION CHAIN</text>
+
+<rect x="64" y="196" width="320" height="216" fill="#FFFFFF" stroke="#D6D3D1"/>
+<text x="88" y="228" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.6" fill="#78716C">VERSION</text>
+<text x="88" y="266" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="27" fill="#1C1917">1.0.0</text>
+<rect x="88" y="284" width="132" height="22" fill="#F5F5F4" stroke="#D6D3D1"/>
+<text x="99" y="299" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.1" fill="#57534E">REFERENCED ONLY</text>
+<text x="88" y="332" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">Named at skill.yaml line 9 as</text>
+<text x="88" y="350" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1C1917">supersedes: 1.0.0</text>
+<text x="88" y="378" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">No copy held. No bytes recovered.</text>
+
+<rect x="424" y="196" width="320" height="216" fill="#FFFFFF" stroke="#047857" stroke-width="1.5"/>
+<text x="448" y="228" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.6" fill="#78716C">VERSION</text>
+<text x="448" y="266" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="27" fill="#1C1917">1.1.0</text>
+<rect x="448" y="284" width="158" height="22" fill="#047857"/>
+<text x="459" y="299" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.1" fill="#ECFDF5">RECOVERED VERBATIM</text>
+<text x="448" y="332" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#57534E">22 files · 41,608 bytes · 184-line yaml</text>
+<text x="448" y="350" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#1C1917">status: draft_unverified</text>
+<text x="448" y="378" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">Every hash reproducible from the zip.</text>
+
+<rect x="784" y="196" width="320" height="216" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+<text x="808" y="228" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.6" fill="#78716C">VERSION</text>
+<text x="808" y="266" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="27" fill="#1C1917">1.2.0 → 1.2.6</text>
+<rect x="808" y="284" width="76" height="22" fill="#B45309"/>
+<text x="819" y="299" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.1" fill="#FFFBEB">LOST</text>
+<text x="808" y="332" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">~675 lines: lexicon, three kinds,</text>
+<text x="808" y="350" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">kind-test matrix</text>
+<text x="808" y="378" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#1C1917">no STATE.md · no CONFLICTS_SOLVE.md</text>
+
+<line x1="384" y1="304" x2="424" y2="304" stroke="#D6D3D1" stroke-width="1"/>
+<line x1="744" y1="304" x2="784" y2="304" stroke="#B45309" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="744" y="292" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#B45309">DELTA</text>
+
+<text x="64" y="452" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#78716C">COMPOSITION OF THE RECOVERED 41,608 BYTES</text>
+
+<rect x="64" y="470" width="406" height="44" fill="#1C1917"/>
+<rect x="470" y="470" width="564" height="44" fill="#047857"/>
+<rect x="1034" y="470" width="76" height="44" fill="#B45309"/>
+<rect x="1110" y="470" width="25" height="44" fill="#A8A29E"/>
+<text x="80" y="498" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#FAFAF9">15,753</text>
+<text x="486" y="498" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#ECFDF5">21,910</text>
+<text x="1044" y="498" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#FFFBEB">2,965</text>
+
+<rect x="64" y="538" width="10" height="10" fill="#1C1917"/>
+<text x="82" y="547" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#57534E">4 root documents</text>
+<text x="82" y="564" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#78716C">15,753 B · 37.9%</text>
+
+<rect x="344" y="538" width="10" height="10" fill="#047857"/>
+<text x="362" y="547" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#57534E">9 formal artifacts</text>
+<text x="362" y="564" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#78716C">21,910 B · 52.7%</text>
+
+<rect x="624" y="538" width="10" height="10" fill="#B45309"/>
+<text x="642" y="547" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#57534E">1 test file</text>
+<text x="642" y="564" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#78716C">2,965 B · 7.1%</text>
+
+<rect x="904" y="538" width="10" height="10" fill="#A8A29E"/>
+<text x="922" y="547" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#57534E">8 scaffolding files</text>
+<text x="922" y="564" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#78716C">980 B · 2.4%</text>
+
+<line x1="64" y1="592" x2="1136" y2="592" stroke="#D6D3D1" stroke-width="1"/>
+<text x="64" y="618" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#78716C">ARCHIVE IDENTITY</text>
+<text x="64" y="642" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">22 entries · empty archive comment · no .git directory · five mtime clusters</text>
+<text x="64" y="662" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">Manual zip, not a git archive export — the source commit hash is not recoverable.</text>
+
+<text x="64" y="696" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.8" fill="#78716C">DEPLOYMENT</text>
+<text x="64" y="720" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#9F1239">Not deployed. Token authenticates as bugfixbob; POST /user/repos returns 403.</text>
+<text x="64" y="740" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#57534E">Repository undefined_skill_call does not exist (404). No partial state on GitHub.</text>
+</svg>

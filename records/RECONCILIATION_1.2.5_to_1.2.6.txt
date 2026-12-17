@@ -1,0 +1,211 @@
+RECONCILIATION: skill.v1.2.5 -> skill.v1.2.6
+Built 2026-12-16. Companion to skill.v1.2.6-candidate.yaml.
+==============================================================================
+
+1. THE PREMISE THIS CORRECTS
+------------------------------------------------------------------------------
+The previous turn branched the manifest to v1.1.1 on the stated ground that the
+1.2.x line was lost and only a 65-sentinel reconstruction survived. That ground
+was false. skill_repo/ holds the line intact:
+
+  skill.v1.1.0.yaml    9,567 b   183 L   14 keys
+  skill.v1.2.0.yaml   24,035 b   432 L   24 keys
+  skill.v1.2.1.yaml   27,465 b   486 L   25 keys
+  skill.v1.2.2.yaml   31,798 b   565 L   27 keys
+  skill.v1.2.3.yaml   35,523 b   638 L   28 keys
+  skill.v1.2.4.yaml   37,415 b   686 L   30 keys
+  skill.v1.2.5.yaml   43,527 b   791 L   31 keys
+
+No 1.2.x manifest was ever missing. The reconstruction was built as though the
+line had to be rebuilt from the conversation record, when the line was on disk
+and could have been read. v1.1.1 is not wrong to exist - it carries four blocks
+the 1.2.x line does not have - but its stated reason for branching does not hold.
+
+
+2. SENTINEL RECONCILIATION
+------------------------------------------------------------------------------
+The reconstruction carries 64 <UNRECOVERED> markers. One is the format example
+inside _reconstruction.method, leaving 63 content sentinels. Each was tested
+against skill.v1.2.5.yaml by field name.
+
+  closed by 1.2.5 ................ 55
+  open, new at 1.2.6 ............  7
+  open, genuine gap in 1.2.5 ....  1
+  ------------------------------------
+  total ......................... 63
+
+Closed (55): all lexicon fields for apondiroum, tocelco and beshnala except one;
+conformance.body; defects.entries; open_sub_questions.entries; patch_log.body;
+patch_log_1_2_2 through patch_log_1_2_5.
+
+Open, new at 1.2.6 (7): the six kind_tests.matrix failing cells, and
+patch_log_1_2_6.body. These cannot be closed by 1.2.5 because 1.2.5 predates
+them. They are not losses; they are the content 1.2.6 was written to add.
+
+Open, genuine gap (1): lexicon.entries.apondiroum.distinction_from[5].
+See section 5.
+
+
+3. THE KEY ARITHMETIC - THE RECONSTRUCTION'S LARGEST ERROR
+------------------------------------------------------------------------------
+_reconstruction states: target 33 keys, 26 named, 7 not named.
+_unnamed_keys states:   count 4, '29 are named above'.
+These two blocks disagree with each other (26 != 29) and both are wrong.
+
+Measured:
+  1.2.5 top-level keys ................ 31
+  keys the reconstruction actually names  24  (26 minus 'additive' and
+                                              'normative', which are
+                                              reconstruction scaffolding,
+                                              not manifest keys)
+  1.2.5 keys absent from the recon ....  9
+
+The nine omitted keys, all present and populated in 1.2.5:
+  resolution_state, authority_model, located, acyclicity, edge_bound,
+  lexicon_kinds, lexicon, findings, resolution_log
+
+The reconstruction claims 7 keys are unrecoverable. In fact 9 keys were
+recoverable from a file on disk and were not carried. The true count of
+unknown keys is zero.
+
+The target of 33 is nevertheless correct, and confirms the build:
+  31 (1.2.5) + kind_tests + patch_log_1_2_6 = 33
+skill.v1.2.6-candidate.yaml has exactly 33 top-level keys.
+
+
+4. TWO STRUCTURAL ERRORS IN THE RECONSTRUCTION
+------------------------------------------------------------------------------
+4a. Schema is 1.2.2-era, not 1.2.6-era.
+    _entry_schema lists 16 fields. Actual entries hold 17 (apondiroum,
+    tocelco) and 18 (beshnala). The schema omits:
+      kind        - added at 1.2.4 with lexicon_kinds
+      diagnostic  - beshnala only, added at 1.2.5
+    The reconstruction was built from the seq 268 record, which predates both.
+
+4b. distinction_from and not_this are modeled as lists; they are maps.
+    The recon writes distinction_from as a 6-item list of bare strings.
+    1.2.5 holds it as a map of term -> explanation:
+      apondiroum  5 keys: drift, obsolescence, anachronism, technical_debt,
+                          goodhart
+      tocelco     6 keys: residual, technical_debt, side_effect, externality,
+                          loose_end, trade_off
+      beshnala    6 keys: contract, convention, assumption, interface, trust,
+                          coupling
+    The index-based sentinels (distinction_from[5], not_this[0..2]) therefore
+    address positions that do not exist as positions. Reconciling by index
+    reports 63 absences; reconciling by field name reports 55 closures. The
+    index result is an artifact of the shape error.
+
+
+5. THE ONE GENUINE GAP - A DECISION, NOT A FINDING
+------------------------------------------------------------------------------
+lexicon.apondiroum.distinction_from holds 5 keys. The entry schema states a
+cardinality of 6. tocelco and beshnala both hold 6.
+
+Two readings, and the evidence does not choose between them:
+  (a) apondiroum is short one distinction - content was lost.
+  (b) the cardinality of 6 was fixed after apondiroum was written at 1.2.2,
+      and apondiroum was never retrofitted. The schema is stale, not the entry.
+
+Reading (b) is better supported: apondiroum is the only entry written before
+lexicon_kinds existed, and it is the only entry with 5. A cardinality that
+arrived later and was applied to later entries is the simpler explanation.
+
+This is recorded in patch_log_1_2_6.note and NOT sentineled, because a sentinel
+would assert that content was lost, which is not established. Assigning it a
+defect ID is a decision for you, not a finding I can make.
+
+
+6. PROPOSED DERIVATIONS FOR THE SIX FAILING CELLS
+------------------------------------------------------------------------------
+These are NOT recoveries. The record says all six cells were documented at
+1.2.6 and does not preserve their text. What follows is derived by applying
+each test in lexicon_kinds.values[*].test to each non-member entry. Status:
+Derived. They are proposals for 1.2.7, not content for 1.2.6, and they are
+deliberately not inlined into skill.v1.2.6-candidate.yaml.
+
+The three tests, verbatim from 1.2.5:
+  condition  Can the system be said to be in it or out of it at a time?
+  residue    Can it be pointed at after the process that produced it has finished?
+  relation   Does it require two things, belong to neither, and end when either is removed?
+
+  [1] apondiroum x residue
+      Fails: no object survives the process.
+      Apondiroum is a condition a process is in, not a thing a process 
+      leaves. When the process stops, the condition stops with it; there 
+      is nothing to point at afterwards. It fails the residue test 
+      because it has no post-process existence.
+
+  [2] apondiroum x relation
+      Fails: one-place, not a holding-between.
+      Apondiroum is one-place. It is said of a single process and its 
+      measure, not held between two separable things. It does not require 
+      two parties and cannot end by removing one of them, because there 
+      is only one.
+
+  [3] tocelco x condition
+      Fails: not a state a system is in.
+      Tocelco is a thing, not a state. A process is not "in" a tocelco 
+      the way it is in apondiroum; the residue is what is left when the 
+      process is no longer running. Asking whether the system is in it or 
+      out of it at a time does not parse.
+
+  [4] tocelco x relation
+      Fails: one-place, not a holding-between.
+      Tocelco is produced by one process and belongs to that process's 
+      aftermath. It does not require two things, and removing a second 
+      party does not end it, because no second party is involved.
+
+  [5] beshnala x condition
+      Fails: not a state of one system.
+      Beshnala is a holding-between, not a state of one system. A single 
+      process cannot be said to be in or out of a beshnala; the relation 
+      is a property of the pair, and neither member is in it alone.
+
+  [6] beshnala x residue
+      Fails: does not survive removal of a party.
+      Beshnala ends when either party is removed, by its own definition. 
+      What ends on removal cannot be pointed at afterwards. It fails the 
+      residue test precisely because it fails to survive the test's 
+      condition.
+
+A caution on these: each test was written for the member that prompted it, so
+applying a test to a non-member is testing a rule against a case it was not
+written for. A clean derivation here shows the tests are statable, not that
+they partition. That distinction is the whole point of kind_tests.
+
+
+7. WHAT THIS CHANGES ABOUT v1.1.1
+------------------------------------------------------------------------------
+v1.1.1 carries four blocks the 1.2.x line does not: sense_discipline,
+answer_adequacy, reading_economy, deleted_agent. Those came from the rain
+exchange and are real additions.
+
+They should not stay on a branch. The correct home is 1.2.7, as a normative
+addition to the 1.2.6 candidate - not a fork. v1.1.1 should then be retired to
+a lineage note rather than maintained as a parallel line.
+
+That port is a normative change and is not performed here.
+
+
+8. STATUS
+------------------------------------------------------------------------------
+  1.2.x line intact on disk ................. Verified (direct read)
+  55 of 63 sentinels closed by 1.2.5 ........ Verified (field-name match)
+  9 keys omitted by the reconstruction ...... Verified (set difference)
+  33-key target = 31 + 2 .................... Verified (built, counted)
+  Schema is 1.2.2-era ....................... Supported (field diff; the
+                                              seq 268 dating is inferred)
+  distinction_from is a map, not a list ..... Verified (direct read)
+  apondiroum short one distinction .......... Contested (section 5)
+  Six derived cells ......................... Derived (from stated tests)
+  v1.1.1 branch rationale ................... Contradicted (section 1)
+
+
+9. STILL OPEN
+------------------------------------------------------------------------------
+  - The six kind_tests cells: unrecoverable from the record.
+  - Whether apondiroum's 5 distinctions is a defect or a stale cardinality.
+  - Toolchain verification of F12 (Quint) and F13 (TLA+). Unchanged.
+  - GitHub write access. Unchanged: read-only token, 403 on write.
+  - The 1.2.7 port of the four rain blocks. Not started.
