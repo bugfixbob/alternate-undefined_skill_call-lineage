@@ -1,26 +1,43 @@
-# undefined_skill_call
+# alternate-undefined_skill_call-lineage
 
-Manifest, lineage and reconciliation records for the `claim-reading-under-frame`
-skill, plus the five figures that document its recovery.
+Lineage, reconciliation records and figures for the `claim-reading-under-frame`
+skill (called `/customrootundefined` on ChatLLM), and its current definition, V2.0.
 
-This repository is a **record**, not a package. Nothing here is installed by
-cloning it. The manifest is applied through the Skills page of the platform, or
-by an agent that can write to it.
+This repository is a full copy of `bugfixbob/undefined_skill_call-lineage`, with
+its history, plus `skill-v2.0/`. It is a **record**, not a package. Nothing here
+is installed by cloning it. The skill is applied through the Skills page of the
+platform, or by an agent that can write to it.
+
+**Current definition: `skill-v2.0/SKILL.md` (V2.0, 2026-12-17).** Every other
+manifest in this repository describes an earlier version and is kept for history.
+What V2.0 does with each recorded conflict and defect is in
+`records/V2.0_DISPOSITIONS.md`.
 
 
 ## Layout
 
 ```
-skill.yaml                     current baseline (1.1.0 body)
+skill-v2.0/                    V2.0: SKILL.md (current), review, changelog, patches
+skill.yaml                     1.1.0 baseline, kept for history (not current)
 versions/                      one file per manifest version, oldest first
 reconstruction/                the sentinel reconstruction of 1.2.6 and its method
-records/                       reconciliation, port record, patches, conflicts
+records/                       reconciliation, port record, patches, conflicts,
+                               V2.0 dispositions
 figures/                       five SVG figures
 artifacts/                     F12 (Quint) and F13 (TLA+) patched specifications
 ```
 
 
 ## Versions
+
+Three numberings have been used for this skill. They are kept apart here:
+- manifest versions in `versions/` (1.1.0 to 1.2.7-candidate, and the
+  **2.0.0 draft (Dec 15)**, which is not V2.0);
+- **V2.0**, the merged definition in `skill-v2.0/`, named by the owner on
+  2026-12-17;
+- the labels used when calling the skill on ChatLLM (`- V1.2`, `- V1.4`,
+  `- V1.6`), which map to no manifest version.
+
 
 | file | bytes | chars | lines | keys | version |
 |---|---:|---:|---:|---:|---|
@@ -34,13 +51,14 @@ artifacts/                     F12 (Quint) and F13 (TLA+) patched specifications
 | `versions/skill.v1.2.5.yaml` | 43,593 | 43,527 | 791 | 31 | 1.2.5 |
 | `versions/skill.v1.2.6-candidate.yaml` | 43,331 | 43,283 | 1,281 | 33 | 1.2.6-candidate |
 | `versions/skill.v1.2.7-candidate.yaml` | 57,583 | 57,535 | 1,570 | 38 | 1.2.7-candidate |
-| `versions/skill.v2.0.0.yaml` | 17,972 | 17,956 | 407 | 13 | 2.0.0 |
+| `versions/skill.v2.0.0.yaml` | 17,972 | 17,956 | 407 | 13 | 2.0.0 draft (Dec 15) |
+| `skill-v2.0/SKILL.md` | see file | | | n/a | **V2.0 (current)** |
 
 One correction to this table. Earlier revisions reported a single size column headed
 "bytes" whose values were character counts, not byte counts - every one of the ten
 reproduced `len(text)` exactly and was short of `len(bytes)` by the multi-byte UTF-8
 overhead. Both figures are now given. The difference is not cosmetic: 1.2.7 is 57,583
-bytes but 57,4%d characters, and a size check written against the wrong one fails.
+bytes but 57,535 characters, and a size check written against the wrong one fails.
 
 Two notes on that table, because the numbers invite a wrong reading.
 
@@ -56,6 +74,10 @@ section 1 and section 7.
 
 
 ## The state of the lineage
+
+V2.0 merges the two heads that grew from 1.1.0 and were never reconciled: the
+1.2.x line (head: 1.2.7-candidate) and the 2.0.0 draft (Dec 15). The rest of this
+section describes the 1.2.x line as it stood before V2.0.
 
 The 1.2.x line is intact from 1.2.0 through 1.2.5. The 1.2.6 manifest was never
 available; what exists is a reconstruction carrying sentinels where the record
@@ -76,7 +98,7 @@ Six sentinels remain, all in `kind_tests.matrix`: the six failing cells of the
 they are not recoverable from the record.
 
 
-`versions/skill.v1.2.7-candidate.yaml` is the current head of the line: 1.2.6 plus
+`versions/skill.v1.2.7-candidate.yaml` is the head of the 1.2.x line: 1.2.6 plus
 the four unique blocks of the 1.1.1 branch, ported rather than copied. None of the
 four was taken verbatim. `sense_discipline` gained a `repairs` pointer to
 `boundaries.governance`, which already records that its detector over-fires on
@@ -115,7 +137,13 @@ changed.
 and was left unedited; the discrepancy is recorded in `figures/FIGURES.md`.
 
 
-## The repository as it stands
+## History
+
+The two sections below were written for `bugfixbob/undefined_skill_call` before
+this copy existed. They describe that repository and a read-only token, not this
+one. `push.sh` has since been pointed at this repository; see Integrity below.
+
+### The original repository, as of 2026-12-17
 
 Verified against the GitHub API on 2026-12-17. `bugfixbob/undefined_skill_call`
 exists: public, default branch `main`, created 2026-12-15T16:36:06Z, last pushed
@@ -163,7 +191,7 @@ connected token reads and does not write. The push at 20:19:33Z came from
 something other than this token.
 
 
-## Pushing this repository
+### Pushing (as written for the original repository)
 
 The bundle was assembled locally because the connected GitHub token is read-only.
 `push.sh` initialises, commits and pushes in one step:
@@ -190,8 +218,12 @@ that nor `public_repo`.
 
 ## Integrity
 
-`MANIFEST.sha256` lists every tracked file with its SHA-256. Verify with:
+`MANIFEST.sha256` lists every tracked file except itself, `skill-v2.0/` included,
+with its SHA-256. Verify with:
 
 ```bash
 sha256sum -c MANIFEST.sha256
 ```
+
+`push.sh` commits and pushes to `bugfixbob/alternate-undefined_skill_call-lineage`.
+It no longer targets the original repository.

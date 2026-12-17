@@ -19,9 +19,11 @@ All three were reviewed, because the first finding is that they are three differ
 | Item | 1.2.7-candidate | 2.0.0 |
 |---|---|---|
 | X11, the colon | `:` ends a node and emits a relation edge. `"a: b"` gives 2 nodes. | `:` creates no node. `"a: b"` gives 1 node. |
-| X12 | a fourth differential outcome, `asymmetric` | a segmentation defect found on first execution |
+| X12 | a fourth differential outcome, `asymmetric` | not in the 2.0.0 file; in the shared thread, a defect registered after 2.0.0's first run |
 | `advance` predicate | "does this change a status already assigned" | "does this change the answer to the objective" |
 | request gate | none | `invoke_when_not` for requests and normative input |
+
+C2 to C6 also mean different things in the two heads (for example C4 is frame capture in 1.2.x and the unused structural outcome in 2.0.0), and 2.0.0 adds a C7. *(Corrected in the alignment commit: the first version of this review said 2.0.0's X12 was in the file.)*
 
 The same input therefore gets a different node count, a different stop point and a different status depending on which file an agent loads. The repo and its `SKILL.md`, which is what a platform would load, are still 1.1.0. Under your Frame Drift instruction this is the "several definitions of one thing" failure, and it is the cause of most of the defects below.
 

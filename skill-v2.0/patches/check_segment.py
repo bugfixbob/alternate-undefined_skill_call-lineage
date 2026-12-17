@@ -1,5 +1,8 @@
 """Plain checks for patches/segment.py. No third-party packages.
 
+This also covers 1.2.x defect D4 for this segmenter: the cases assert exact
+output, so an overcount fails.
+
 Run: python3 -I check_segment.py   (from this folder)
 """
 import random

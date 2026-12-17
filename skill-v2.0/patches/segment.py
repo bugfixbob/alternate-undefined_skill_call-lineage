@@ -1,5 +1,8 @@
 """Proposed replacement for segment() in artifacts/reference.py.
 
+artifacts/reference.py lives in bugfixbob/undefined_skill_call, not in this
+repository. This file is not yet wired into it.
+
 One definition of a node, matching the rule in SKILL.md 3.0.0-draft:
 
 - Boundary marks are . , ? ! ;

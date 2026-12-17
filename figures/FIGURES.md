@@ -33,6 +33,15 @@ e0957624f5d9fc6cebf3d5f759ec929601b60a75ddebc1cf8e1d23032ec1104f  fig3-quint-rea
 
 **fig5-version-chain.svg** - The 1.1.x and 1.2.x lines, the branch at 1.1.1, and where 1.2.6 would sit.
 
+## Superseded
+
+`fig5-version-chain.svg` shows the 1.2.6 manifest as lost and "246 / 858 = 28.7%"
+of it as unrecoverable. That was the state before reconciliation.
+`records/RECONCILIATION_1.2.5_to_1.2.6.txt` later closed 55 of 63 sentinels from
+1.2.5, and `versions/skill.v1.2.6-candidate.yaml` was built from it. No figure
+shows the 2.0.0 draft (Dec 15) or V2.0. The SVG files are left unedited as
+archive artifacts.
+
 ## One recorded discrepancy
 
 `fig1-recovery-state.svg` labels the 1.1.0 manifest "184-line yaml". The recovered

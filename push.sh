@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Initialise, commit and push this bundle to bugfixbob/undefined_skill_call.
+# Initialise, commit and push this bundle to bugfixbob/alternate-undefined_skill_call-lineage.
+# Retargeted 2026-12-17: it used to push to bugfixbob/undefined_skill_call.
 # Requires: git, and either gh (authenticated) or a credential helper.
 set -euo pipefail
 
-REPO="bugfixbob/undefined_skill_call"
+REPO="bugfixbob/alternate-undefined_skill_call-lineage"
 BRANCH="main"
 
 if [ ! -d .git ]; then
@@ -23,7 +24,7 @@ fi
 
 # create the repo if it does not exist yet
 if command -v gh >/dev/null 2>&1; then
-  gh repo view "$REPO" >/dev/null 2>&1 || gh repo create "$REPO" --public --source=. --remote=origin
+  gh repo view "$REPO" >/dev/null 2>&1 || gh repo create "$REPO" --private --source=. --remote=origin
 fi
 
 git push -u origin "$BRANCH"

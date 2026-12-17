@@ -7,12 +7,12 @@ status: draft_unverified
 
 # claim-reading-under-frame
 
-Invoked on this platform as `/customrootundefined`. This file is the one definition of the skill. Lineage, conflict registers, patch logs and the lexicon live in `records/`, at marked distance, and are not part of what runs.
+Invoked on this platform as `/customrootundefined`. This file is the one definition of the skill. Lineage, conflict registers, patch logs and the lexicon live in `../versions/` and `../records/`, at marked distance, and are not part of what runs. What V2.0 does with each recorded conflict is in `../records/V2.0_DISPOSITIONS.md`.
 
 **Premise.** A claim is what its terms permit, not what its cadence suggests.
 **Rule.** Separate frame from finding before responding to either.
 
-This is V2.0, dated 2026-12-17. It is not `versions/skill.v2.0.0.yaml`, which is an older and different 2.0.0 draft. The colon rule (Step 2), the node bound (Step 2) and the stop rule (Step 6) are the owner's choices from that date.
+This is V2.0, dated 2026-12-17. It is not `../versions/skill.v2.0.0.yaml`, the 2.0.0 draft (Dec 15), which is older and different. The colon rule (Step 2), the node bound (Step 2) and the stop rule (Step 6) are the owner's choices from that date.
 
 ## Step 0. Gate the input
 
@@ -37,7 +37,7 @@ State, in the output, before any verdict:
 
 - A node ends at a run of boundary marks: `.` `,` `?` `!` `;`. A run (`?!`, `...`) is one boundary, never extra nodes.
 - A mark between two digits (`3.14`, `1,000`) is not a boundary.
-- Only the last node may have no closing mark. So nodes ≤ boundary runs + 1.
+- Only the last node may have no closing mark. So nodes ≤ boundary runs + 1, and therefore ≤ marks + 1, since every run holds at least one mark. `patches/Linearity.v` states the marks form.
 - `:` does not end a node. It is a specification relation inside its node. If the part after the colon does not specify the part before, that is a finding about the node, not a separate node. *(1.2.1 made it a split with an edge; that is withdrawn.)*
 
 ## Step 3. Read on two threads, report the differential
@@ -87,7 +87,7 @@ Checks, all required:
 - **R4** the output answers the declared objective, not the previous output.
 - **R5** any novelty claim names its comparison set.
 - **Generator needs a test.** A finding produced by a generative method is reported only with the test that could have failed it.
-- **Degenerate distribution.** After three or more runs of the same check, count the outcomes. If one outcome covers every run, say the check is not discriminating and weaken those verdicts.
+- **Degenerate distribution.** After three or more runs of the same check, count the outcomes. If one outcome covers every run, say the check is not discriminating and weaken those verdicts. The caller keeps this tally: the skill keeps nothing between sessions.
 
 **Stop** when either holds:
 1. *Repetition*: the next node is already in the comparison set, or

@@ -27,13 +27,25 @@ Bases read: `skill.yaml` and `SKILL.md` in bugfixbob/undefined_skill_call (1.1.0
 - **Citability** split into "as evidence" and "as frame" (from 1.2.x F1). `coherent` is citable as frame only.
 
 ## Dropped from the running skill
-- `authority`, `retention`, `measure(s)`: they describe the artifacts' state machine, not what the reader does. Kept in records.
+- `authority`, `retention`, `measure(s)`: they describe the artifacts' state machine, not what the reader does. Kept in `../versions/`. One consequence: 1.1.0's `may_not: persist_beyond_session` no longer appears, so the degenerate-distribution check now says the caller keeps the tally.
 - `novel_partial` status (2.0.0): folded into the stop rule; "not repeated" is never "novel".
 - `answers_adjacent`: never defined in any version.
 
 ## Not changed
-- Premise, rule, the ten statuses, R1 to R4.
-- Name `claim-reading-under-frame`. Renaming is yours to decide.
+- Premise and rule.
+- Name `claim-reading-under-frame`.
+
+## Correction (alignment commit, 2026-12-17)
+The first version of this changelog listed "the ten statuses, R1 to R4" as unchanged. That was wrong:
+- R1 now covers load-bearing nodes, not every segment.
+- R2 now also requires saying what was not verified (2.0.0's R2), not only where each answer stops holding.
+- Five status tests use the 2.0.0 draft's wording: contradicted, incoherent, derived, located, no_status.
+- R5 (name the comparison set) is new to this line.
+
+## Version names
+- **V2.0**: this file set, named by the owner on 2026-12-17.
+- **2.0.0 draft (Dec 15)**: `../versions/skill.v2.0.0.yaml`, older and different, kept unchanged.
+- **ChatLLM labels** `/customrootundefined - V1.2`, `- V1.4`, `- V1.6`: used when calling the skill; they map to no manifest version. V2.0 follows them as the next label.
 
 ## Not verified
 - No run of V2.0 against a real input.
