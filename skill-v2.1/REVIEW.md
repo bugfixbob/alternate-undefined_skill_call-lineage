@@ -1,6 +1,6 @@
 # Review: claim-reading-under-frame (`/customrootundefined`)
 
-Date: 2026-12-17. The review itself changed nothing. Its output was added to bugfixbob/alternate-undefined_skill_call-lineage under `skill-v2.0/`.
+Date: 2026-12-17. The review itself changed nothing. It led to V2.0, which is now V2.1 under `skill-v2.1/` in bugfixbob/alternate-undefined_skill_call-lineage. This is the review as written then, with two marked corrections.
 
 ## What was reviewed, and why that version
 
@@ -23,7 +23,7 @@ All three were reviewed, because the first finding is that they are three differ
 | `advance` predicate | "does this change a status already assigned" | "does this change the answer to the objective" |
 | request gate | none | `invoke_when_not` for requests and normative input |
 
-C2 to C6 also mean different things in the two heads (for example C4 is frame capture in 1.2.x and the unused structural outcome in 2.0.0), and 2.0.0 adds a C7. *(Corrected in the alignment commit: the first version of this review said 2.0.0's X12 was in the file.)*
+C2, C4, C5 and C6 also mean different things in the two heads (for example C4 is frame capture in 1.2.x and the unused structural outcome in 2.0.0), and 2.0.0 adds a C7. *(Corrected in V2.1: this first said "C2 to C6"; C3 means the same in both.)* *(Corrected in the alignment commit: the first version of this review said 2.0.0's X12 was in the file.)*
 
 The same input therefore gets a different node count, a different stop point and a different status depending on which file an agent loads. The repo and its `SKILL.md`, which is what a platform would load, are still 1.1.0. Under your Frame Drift instruction this is the "several definitions of one thing" failure, and it is the cause of most of the defects below.
 

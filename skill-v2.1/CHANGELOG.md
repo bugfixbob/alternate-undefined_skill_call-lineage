@@ -1,4 +1,15 @@
-# Changelog: claim-reading-under-frame V2.0
+# Changelog: claim-reading-under-frame
+
+## V2.1 (2026-12-17)
+
+Same rules as V2.0. The reading procedure in `SKILL.md` is unchanged apart from its version line. V2.1 corrects the records around it and one script.
+
+- **Renamed** `skill-v2.0/` to `skill-v2.1/` and `records/V2.0_DISPOSITIONS.md` to `records/V2.1_DISPOSITIONS.md`. V2.0 stays readable at commit 7ba370e.
+- **ID clashes rechecked** against the three manifests and the shared thread. C3 does not clash (the V2.0 report said "C2 to C6"; the clashes are C2, C4, C5, C6, plus 2.0.0's C7). X9 probably does not clash (inferred). X10 does, and is added as X10-2.0.0. X12-2.0.0 is now described as the node-count defect it was. Details at the end of `../records/V2.1_DISPOSITIONS.md`.
+- **`push.sh` fallback fixed.** V2.0's change made a missing repo get created as private, which matches the fork (private, checked 2026-12-17). That part stands. The fallback itself could never finish: the script adds the `origin` remote first, then called `gh repo create --source=. --remote=origin`, which tries to add `origin` again and fails, so the push never ran. It now calls `gh repo create "$REPO" --private` alone. This bug was in the original script too. Checked with a stub `gh` in a scratch folder, not against GitHub.
+
+## V2.0 (2026-12-17)
+
 
 Date: 2026-12-17. Status: draft_unverified (never run on a real input).
 Bases read: `skill.yaml` and `SKILL.md` in bugfixbob/undefined_skill_call (1.1.0, what is live), `versions/skill.v1.2.7-candidate.yaml` and `versions/skill.v2.0.0.yaml` from the lineage bundle.
@@ -43,7 +54,8 @@ The first version of this changelog listed "the ten statuses, R1 to R4" as uncha
 - R5 (name the comparison set) is new to this line.
 
 ## Version names
-- **V2.0**: this file set, named by the owner on 2026-12-17.
+- **V2.1**: this file set, 2026-12-17. Same rules as V2.0.
+- **V2.0**: named by the owner on 2026-12-17; at commit 7ba370e.
 - **2.0.0 draft (Dec 15)**: `../versions/skill.v2.0.0.yaml`, older and different, kept unchanged.
 - **ChatLLM labels** `/customrootundefined - V1.2`, `- V1.4`, `- V1.6`: used when calling the skill; they map to no manifest version. V2.0 follows them as the next label.
 
@@ -51,4 +63,4 @@ The first version of this changelog listed "the ten statuses, R1 to R4" as uncha
 - No run of V2.0 against a real input.
 - `patches/segment.py` passes its own 10 cases and 5 properties over 20,000 random inputs (`python3 -I check_segment.py`). It has not replaced `artifacts/reference.py` in undefined_skill_call, and `tests/test_reference.py` was not run (hypothesis is not installed here).
 - No formal artifact was machine-checked, `patches/Linearity.v` included. No Coq, Lean, Agda, Dafny, TLA+ or Quint toolchain here.
-- `MANIFEST.sha256` at the repo root was not changed, so it does not cover the `skill-v2.0/` files.
+- `MANIFEST.sha256` at the repo root was not changed in cf829d5. (Regenerated in 7ba370e and again in V2.1.)

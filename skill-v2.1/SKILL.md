@@ -1,18 +1,18 @@
 ---
 name: claim-reading-under-frame
 description: Reads a claim that is abstract, figurative or aphoristic, mixes observation with interpretation, or is being used as authority, and returns each part's status, its basis and where it stops holding. Use it when cadence is doing more work than the terms. Do not use it to grade a request or an instruction; read only the claims inside those.
-version: V2.0
+version: V2.1
 status: draft_unverified
 ---
 
 # claim-reading-under-frame
 
-Invoked on this platform as `/customrootundefined`. This file is the one definition of the skill. Lineage, conflict registers, patch logs and the lexicon live in `../versions/` and `../records/`, at marked distance, and are not part of what runs. What V2.0 does with each recorded conflict is in `../records/V2.0_DISPOSITIONS.md`.
+Invoked on this platform as `/customrootundefined`. This file is the one definition of the skill. Lineage, conflict registers, patch logs and the lexicon live in `../versions/` and `../records/`, at marked distance, and are not part of what runs. What V2.1 does with each recorded conflict is in `../records/V2.1_DISPOSITIONS.md`.
 
 **Premise.** A claim is what its terms permit, not what its cadence suggests.
 **Rule.** Separate frame from finding before responding to either.
 
-This is V2.0, dated 2026-12-17. It is not `../versions/skill.v2.0.0.yaml`, the 2.0.0 draft (Dec 15), which is older and different. The colon rule (Step 2), the node bound (Step 2) and the stop rule (Step 6) are the owner's choices from that date.
+This is V2.1, dated 2026-12-17. Its rules are the same as V2.0 (commit 7ba370e); V2.1 corrects the records around it. It is not `../versions/skill.v2.0.0.yaml`, the 2.0.0 draft (Dec 15), which is older and different. The colon rule (Step 2), the node bound (Step 2) and the stop rule (Step 6) are the owner's choices from 2026-12-17.
 
 ## Step 0. Gate the input
 

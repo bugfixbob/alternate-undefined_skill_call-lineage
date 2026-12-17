@@ -39,7 +39,7 @@ e0957624f5d9fc6cebf3d5f759ec929601b60a75ddebc1cf8e1d23032ec1104f  fig3-quint-rea
 of it as unrecoverable. That was the state before reconciliation.
 `records/RECONCILIATION_1.2.5_to_1.2.6.txt` later closed 55 of 63 sentinels from
 1.2.5, and `versions/skill.v1.2.6-candidate.yaml` was built from it. No figure
-shows the 2.0.0 draft (Dec 15) or V2.0. The SVG files are left unedited as
+shows the 2.0.0 draft (Dec 15) or V2.0 and V2.1. The SVG files are left unedited as
 archive artifacts.
 
 ## One recorded discrepancy

@@ -24,7 +24,9 @@ fi
 
 # create the repo if it does not exist yet
 if command -v gh >/dev/null 2>&1; then
-  gh repo view "$REPO" >/dev/null 2>&1 || gh repo create "$REPO" --private --source=. --remote=origin
+  # origin is already set above, so create the remote repo only; --source/--remote
+  # would try to add origin a second time and fail before the push.
+  gh repo view "$REPO" >/dev/null 2>&1 || gh repo create "$REPO" --private
 fi
 
 git push -u origin "$BRANCH"

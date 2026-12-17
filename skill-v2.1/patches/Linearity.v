@@ -1,4 +1,4 @@
-(* Proposed replacement for artifacts/Linearity.v (claim-reading-under-frame V2.0).
+(* Proposed replacement for artifacts/Linearity.v (claim-reading-under-frame V2.1; unchanged since V2.0).
    artifacts/Linearity.v lives in bugfixbob/undefined_skill_call, not in this
    repository.
    NOT CHECKED: no coqc was available when this was written. Run
