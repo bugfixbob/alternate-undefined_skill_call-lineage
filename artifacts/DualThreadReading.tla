@@ -61,6 +61,10 @@ Link ==
     /\ phase = "link"
     /\ \E n \in Node:
          /\ \A m \in dag: m.hash = n.hash => m = n
+         \* V2.2 (draft): parents must already be in the DAG and a node may not
+         \* name itself. Without these TLC finds a self-loop at the first Link.
+         /\ n.hash \notin n.parents
+         /\ n.parents \subseteq {m.hash : m \in dag}
          /\ dag' = dag \cup {n}
     /\ phase' = "check"
     /\ UNCHANGED <<pending, located, timeFrame, retentionCap, governor, rootHash>>
@@ -75,9 +79,15 @@ Link ==
 \* stated as invariants of Spec and none is preserved by that transition, so
 \* none of the three was inductive. The UNCHANGED clause below restores all
 \* three. This is the only change to this file.
+\* V2.2 (draft): each exit is taken only when its target can move. Without the
+\* guards TLC finds deadlock at "overflow" (timeFrame never exceeds the cap)
+\* and at "differential" (re-entered with pending empty).
 Check ==
     /\ phase = "check"
-    /\ phase' \in {"read", "overflow"}
+    /\ \/ /\ pending # {}
+          /\ phase' = "read"
+       \/ /\ timeFrame > retentionCap
+          /\ phase' = "overflow"
     /\ UNCHANGED <<dag, pending, located, timeFrame, retentionCap, governor, rootHash>>
 
 \* Authority moves outward to the caller, never upward to the store.
@@ -117,7 +127,10 @@ SinkInvariant == located \cap pending = {}
 \* NOTE (X3): this is fairness-based liveness. Agda proves measure decrease;
 \* Python checks hash stability. The three can disagree and nothing here
 \* establishes which governs.
-Terminates == phase ~> "done"
+\* V2.2 (draft): `phase ~> "done"` is not a formula (phase is a string); TLC
+\* rejects it. Stated here as drain termination: `pending` is never refilled in
+\* this model, so this is not a claim that an open process ends (X10-2.0.0).
+Terminates == <>(phase = "done")
 
 \* WHAT THIS DOES NOT ESTABLISH ----------------------------------------------
 \* 1. That `located` is bounded. It grows by one per differential step.

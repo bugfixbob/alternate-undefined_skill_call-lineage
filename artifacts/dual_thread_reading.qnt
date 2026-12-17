@@ -22,7 +22,9 @@ module dual_thread_reading {
 
   type Phase = | Segment | Read | Differential | Link | Check | Overflow | Done
   type Governor = | Caller | Store
-  type Outcome = | Univocal | Located | Structural
+  // V2.2 (draft): Asymmetric added to match the four outcomes of SKILL.md Step 3
+  // (X12). No variable carries an Outcome, so this changes no behaviour.
+  type Outcome = | Univocal | Located | Asymmetric | Structural
 
   const Segments: Set[str]
   const MaxRetention: int
@@ -97,8 +99,11 @@ module dual_thread_reading {
   // ADDED (F12). The rationals are fixed before the loop begins and are not
   // redefined by it. This is the back edge that makes Check reachable and
   // therefore makes overflow and terminate live.
+  // V2.2 (draft): guarded on pending != Set(). Without it the model takes the
+  // back edge with nothing pending and deadlocks at Differential.
   action check = all {
     phase == Check,
+    pending != Set(),
     phase' = Read,
     pending' = pending,
     located' = located,

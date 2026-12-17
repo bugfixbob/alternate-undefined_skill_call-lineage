@@ -7,7 +7,10 @@ One definition of a node, matching the rule in SKILL.md 3.0.0-draft:
 
 - Boundary marks are . , ? ! ;
 - A run of consecutive boundary marks ("?!", "...") is ONE boundary.
-- A mark between two digits ("3.14", "1,000") is not a boundary.
+- Digits change nothing: "3.14" is two nodes. Grouping "3.14" or "V1.2" as one
+  referent is the governance layer's job, not segmentation's (owner, 2026-12-17;
+  this is the D7 withdrawal in the shared ChatLLM thread). V2.0 and V2.1 had a
+  digit exception here; V2.2 removes it.
 - ":" is never a boundary. It is recorded as a relation inside its node.
 - A node is the text up to and including its closing mark run. Text after the
   last boundary is a final node with no mark. Whitespace-only pieces are dropped.
@@ -31,15 +34,6 @@ class Node:
     relations: tuple[int, ...]   # offsets of ":" inside text
 
 
-def _is_numeric_mark(text: str, i: int) -> bool:
-    return (
-        text[i] in ".,"
-        and 0 < i < len(text) - 1
-        and text[i - 1].isdigit()
-        and text[i + 1].isdigit()
-    )
-
-
 def segment_nodes(text: str) -> list[Node]:
     out: list[Node] = []
     buf: list[str] = []
@@ -47,7 +41,7 @@ def segment_nodes(text: str) -> list[Node]:
     i, n = 0, len(text)
     while i < n:
         ch = text[i]
-        if ch in BOUNDARY and not _is_numeric_mark(text, i):
+        if ch in BOUNDARY:
             j = i
             while j < n and text[j] in BOUNDARY:
                 j += 1

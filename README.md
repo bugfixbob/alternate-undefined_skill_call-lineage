@@ -1,30 +1,31 @@
 # alternate-undefined_skill_call-lineage
 
 Lineage, reconciliation records and figures for the `claim-reading-under-frame`
-skill (called `/customrootundefined` on ChatLLM), and its current definition, V2.1.
+skill (called `/customrootundefined` on ChatLLM), and its current definition, V2.2.
 
 This repository is a full copy of `bugfixbob/undefined_skill_call-lineage`, with
-its history, plus `skill-v2.1/`. It is a **record**, not a package. Nothing here
+its history, plus `skill-v2.2/`. It is a **record**, not a package. Nothing here
 is installed by cloning it. The skill is applied through the Skills page of the
 platform, or by an agent that can write to it.
 
-**Current definition: `skill-v2.1/SKILL.md` (V2.1, 2026-12-17).** Every other
+**Current definition: `skill-v2.2/SKILL.md` (V2.2, 2026-12-17).** Every other
 manifest in this repository describes an earlier version and is kept for history.
-What V2.1 does with each recorded conflict and defect is in
-`records/V2.1_DISPOSITIONS.md`.
+What V2.2 does with each recorded conflict and defect is in
+`records/V2.2_DISPOSITIONS.md`.
 
 
 ## Layout
 
 ```
-skill-v2.1/                    V2.1: SKILL.md (current), review, changelog, patches
+skill-v2.2/                    V2.2: SKILL.md (current), review, changelog, patches
 skill.yaml                     1.1.0 baseline, kept for history (not current)
 versions/                      one file per manifest version, oldest first
 reconstruction/                the sentinel reconstruction of 1.2.6 and its method
 records/                       reconciliation, port record, patches, conflicts,
-                               V2.1 dispositions
+                               V2.2 dispositions
 figures/                       five SVG figures
-artifacts/                     F12 (Quint) and F13 (TLA+) patched specifications
+artifacts/                     Quint and TLA+ specifications (F12, F13, V2.2 fixes)
+                               and MC.tla/MC.cfg, the finite model TLC runs
 ```
 
 
@@ -32,10 +33,11 @@ artifacts/                     F12 (Quint) and F13 (TLA+) patched specifications
 
 Three numberings have been used for this skill. They are kept apart here:
 - manifest versions in `versions/` (1.1.0 to 1.2.7-candidate, and the
-  **2.0.0 draft (Dec 15)**, which is not V2.0 or V2.1);
-- **V2.1**, the merged definition in `skill-v2.1/`, named by the owner on
-  2026-12-17. It replaced V2.0 the same day with the same rules; V2.0 is at
-  commit 7ba370e;
+  **2.0.0 draft (Dec 15)**, which is not V2.0, V2.1 or V2.2);
+- **V2.2**, the merged definition in `skill-v2.2/`. The owner named it V2.0 on
+  2026-12-17; V2.1 (commit bfc88be) kept the same rules and corrected the
+  records; V2.2 drops V2.1's digit exception and fixes the formal models. V2.0 is
+  at commit 7ba370e;
 - the labels used when calling the skill on ChatLLM (`- V1.2`, `- V1.4`,
   `- V1.6`), which map to no manifest version.
 
@@ -53,7 +55,7 @@ Three numberings have been used for this skill. They are kept apart here:
 | `versions/skill.v1.2.6-candidate.yaml` | 43,331 | 43,283 | 1,281 | 33 | 1.2.6-candidate |
 | `versions/skill.v1.2.7-candidate.yaml` | 57,583 | 57,535 | 1,570 | 38 | 1.2.7-candidate |
 | `versions/skill.v2.0.0.yaml` | 17,972 | 17,956 | 407 | 13 | 2.0.0 draft (Dec 15) |
-| `skill-v2.1/SKILL.md` | see file | | | n/a | **V2.1 (current)** |
+| `skill-v2.2/SKILL.md` | see file | | | n/a | **V2.2 (current)** |
 
 One correction to this table. Earlier revisions reported a single size column headed
 "bytes" whose values were character counts, not byte counts - every one of the ten
@@ -76,9 +78,9 @@ section 1 and section 7.
 
 ## The state of the lineage
 
-V2.1 merges the two heads that grew from 1.1.0 and were never reconciled: the
+V2.2 merges the two heads that grew from 1.1.0 and were never reconciled: the
 1.2.x line (head: 1.2.7-candidate) and the 2.0.0 draft (Dec 15). The rest of this
-section describes the 1.2.x line as it stood before V2.1.
+section describes the 1.2.x line as it stood before V2.0.
 
 The 1.2.x line is intact from 1.2.0 through 1.2.5. The 1.2.6 manifest was never
 available; what exists is a reconstruction carrying sentinels where the record
@@ -208,18 +210,19 @@ by hand instead:
 git init -b main
 git add -A
 git commit -m "skill manifest lineage, reconciliation records and figures"
-git remote add origin https://github.com/bugfixbob/undefined_skill_call.git
+git remote add origin https://github.com/bugfixbob/alternate-undefined_skill_call-lineage.git
 git push -u origin main
 ```
 
-The repository already exists, so `push.sh` will find it and skip creation.
+The repository already exists. `push.sh` creates it only if GitHub answers 404;
+any other failure to check skips the create and still pushes.
 Writing contents needs a token with `repo` scope; the connected one has neither
 that nor `public_repo`.
 
 
 ## Integrity
 
-`MANIFEST.sha256` lists every tracked file except itself, `skill-v2.1/` included,
+`MANIFEST.sha256` lists every tracked file except itself, `skill-v2.2/` included,
 with its SHA-256. Verify with:
 
 ```bash

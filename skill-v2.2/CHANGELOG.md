@@ -1,5 +1,18 @@
 # Changelog: claim-reading-under-frame
 
+## V2.2 (2026-12-17)
+
+One rule change, the formal models fixed and checked, and one script fix.
+
+- **Digit rule removed (owner's choice, 2026-12-17).** V2.0 and V2.1 said a mark between two digits is not a boundary. That rule came from the V2.0 review, not from either older head, and it reversed the owner's own correction in the shared ChatLLM thread: the model called splitting `3.14` a defect (D7), the owner answered "No it worked as intended", and D7 was withdrawn, with grouping `3.14` or `V1.2` left to the governance layer. V2.2 goes back to that: `3.14` is two nodes. `patches/segment.py` and its checks changed to match; the node bound and Linearity.v are unaffected.
+- **Linearity.v checked.** `coqc` 8.18.0 compiles it with no axioms (D1).
+- **TLA+ model fixed** (`../artifacts/DualThreadReading.tla`). TLC found: `Terminates` was not a formula (`phase ~> "done"`); Link let a node list itself as its parent, breaking Acyclic; Check could enter "overflow", which can never fire, or re-enter "read" with nothing pending, and deadlock there. Fixes: Link takes parents only from the DAG and never itself; each Check exit is guarded; Terminates is stated as drain termination. `../artifacts/MC.tla` and `MC.cfg` are a finite model, since `Node` ranges over STRING.
+- **Quint model fixed** (`../artifacts/dual_thread_reading.qnt`). `check` is guarded on pending being non-empty, which removes the deadlock at Differential. `Asymmetric` added to `Outcome` to match Step 3; no variable uses `Outcome`, so this changes no behaviour. `../artifacts/dual_thread_reading_check.qnt` is the instance used to simulate it.
+- **`push.sh`.** It checked for the repo with `gh repo view`, and any failure (not signed in, offline, no GraphQL) sent it to create a repo that exists, which stops the script before the push. It now asks the REST API and creates only on HTTP 404. The README's by-hand push now points at this fork, not undefined_skill_call.
+- **Renamed** `skill-v2.1/` to `skill-v2.2/` and `records/V2.1_DISPOSITIONS.md` to `records/V2.2_DISPOSITIONS.md`. V2.1 stays readable at commit bfc88be.
+
+Still open: in both models nothing advances `timeFrame` or gives authority to the store, so Overflow, `AuthorityNotInStore` and `storeBound` hold without testing anything. Fixing that needs a design choice.
+
 ## V2.1 (2026-12-17)
 
 Same rules as V2.0. The reading procedure in `SKILL.md` is unchanged apart from its version line. V2.1 corrects the records around it and one script.
@@ -31,7 +44,7 @@ Bases read: `skill.yaml` and `SKILL.md` in bugfixbob/undefined_skill_call (1.1.0
 - **Checks**: generator-needs-a-test and degenerate-distribution. Source: 2.0.0 `checks` (P7, P8).
 
 ## Changed
-- **Segmentation.** A run of marks is one boundary; marks between digits are not boundaries; only the last node may be unmarked. This matches the 1.1.0 rule ("marks are never extra nodes"), which the reference code breaks. See `patches/segment.py`.
+- **Segmentation.** A run of marks is one boundary; marks between digits are not boundaries *(removed in V2.2)*; only the last node may be unmarked. This matches the 1.1.0 rule ("marks are never extra nodes"), which the reference code breaks. See `patches/segment.py`.
 - **Colon (owner's choice, 2026-12-17).** No node; a relation inside its node, as in the older 2.0.0. The 1.2.1 rule (split plus edge) is withdrawn. Both had used conflict ID X11.
 - **Termination (owner's choice, 2026-12-17).** Stop on repetition or on no advance; report discovery as empty or no_status. 2.0.0's "all three predicates empty" can never fire when the corpus is unreadable, which was every run in the source thread.
 - **Coq bound (owner's choice, 2026-12-17).** Only the last segment may have no marks; nodes <= 1 + total marks. `patches/Linearity.v` states and proves it, but it has not been run through coqc. The colon is also removed from the Coq `Mark` type.
@@ -54,7 +67,8 @@ The first version of this changelog listed "the ten statuses, R1 to R4" as uncha
 - R5 (name the comparison set) is new to this line.
 
 ## Version names
-- **V2.1**: this file set, 2026-12-17. Same rules as V2.0.
+- **V2.2**: this file set, 2026-12-17. V2.1 without the digit rule.
+- **V2.1**: commit bfc88be. Same rules as V2.0.
 - **V2.0**: named by the owner on 2026-12-17; at commit 7ba370e.
 - **2.0.0 draft (Dec 15)**: `../versions/skill.v2.0.0.yaml`, older and different, kept unchanged.
 - **ChatLLM labels** `/customrootundefined - V1.2`, `- V1.4`, `- V1.6`: used when calling the skill; they map to no manifest version. V2.0 follows them as the next label.
@@ -62,5 +76,5 @@ The first version of this changelog listed "the ten statuses, R1 to R4" as uncha
 ## Not verified
 - No run of V2.0 against a real input.
 - `patches/segment.py` passes its own 10 cases and 5 properties over 20,000 random inputs (`python3 -I check_segment.py`). It has not replaced `artifacts/reference.py` in undefined_skill_call, and `tests/test_reference.py` was not run (hypothesis is not installed here).
-- No formal artifact was machine-checked, `patches/Linearity.v` included. No Coq, Lean, Agda, Dafny, TLA+ or Quint toolchain here.
-- `MANIFEST.sha256` at the repo root was not changed in cf829d5. (Regenerated in 7ba370e and again in V2.1.)
+- No formal artifact was machine-checked, `patches/Linearity.v` included. No Coq, Lean, Agda, Dafny, TLA+ or Quint toolchain here. *(V2.2: Coq, TLA+ and Quint now checked; Lean, Agda and Dafny are not in this repository.)*
+- `MANIFEST.sha256` at the repo root was not changed in cf829d5. (Regenerated in 7ba370e, in V2.1 and in V2.2.)

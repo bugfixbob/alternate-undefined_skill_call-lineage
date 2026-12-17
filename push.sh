@@ -22,11 +22,21 @@ if ! git remote get-url origin >/dev/null 2>&1; then
   git remote add origin "https://github.com/${REPO}.git"
 fi
 
-# create the repo if it does not exist yet
+# create the repo only if GitHub says it does not exist (HTTP 404)
 if command -v gh >/dev/null 2>&1; then
+  # Any other failure (not signed in, no network, no access) skips the create
+  # and goes on to the push. `gh repo view || gh repo create` treated every
+  # failure as "missing", tried to create a repo that exists, and stopped
+  # before the push under set -e.
   # origin is already set above, so create the remote repo only; --source/--remote
   # would try to add origin a second time and fail before the push.
-  gh repo view "$REPO" >/dev/null 2>&1 || gh repo create "$REPO" --private
+  if ! check_out=$(gh api "repos/${REPO}" --silent 2>&1); then
+    if printf '%s' "$check_out" | grep -q 'HTTP 404'; then
+      gh repo create "$REPO" --private
+    else
+      echo "could not check ${REPO}, skipping create: ${check_out}" >&2
+    fi
+  fi
 fi
 
 git push -u origin "$BRANCH"

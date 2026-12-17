@@ -16,8 +16,8 @@ from segment import BOUNDARY, segment, segment_nodes, boundary_runs  # noqa: E40
 CASES = {
     "Wait?!": ["Wait?!"],
     "Hello...": ["Hello..."],
-    "3.14 is pi.": ["3.14 is pi."],
-    "It costs 1,000 dollars, roughly.": ["It costs 1,000 dollars,", "roughly."],
+    "3.14 is pi.": ["3.", "14 is pi."],
+    "It costs 1,000 dollars, roughly.": ["It costs 1,", "000 dollars,", "roughly."],
     "a: b": ["a: b"],
     "x; y: z, w.": ["x;", "y: z,", "w."],
     "no marks": ["no marks"],

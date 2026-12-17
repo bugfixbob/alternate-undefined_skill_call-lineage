@@ -1,8 +1,8 @@
-(* Proposed replacement for artifacts/Linearity.v (claim-reading-under-frame V2.1; unchanged since V2.0).
+(* Proposed replacement for artifacts/Linearity.v (claim-reading-under-frame V2.2; unchanged since V2.0).
    artifacts/Linearity.v lives in bugfixbob/undefined_skill_call, not in this
    repository.
-   NOT CHECKED: no coqc was available when this was written. Run
-   `coqc Linearity.v` before treating it as proved.
+   CHECKED 2026-12-17 with coqc 8.18.0: compiles, and `Print Assumptions
+   nodes_linear_in_marks` reports "Closed under the global context" (no axioms).
 
    Bound chosen by the owner on 2026-12-17: only the last segment may carry no
    marks. This matches patches/segment.py, where every node but the final one

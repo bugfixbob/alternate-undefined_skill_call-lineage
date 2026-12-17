@@ -1,6 +1,6 @@
 # Review: claim-reading-under-frame (`/customrootundefined`)
 
-Date: 2026-12-17. The review itself changed nothing. It led to V2.0, which is now V2.1 under `skill-v2.1/` in bugfixbob/alternate-undefined_skill_call-lineage. This is the review as written then, with two marked corrections.
+Date: 2026-12-17. The review itself changed nothing. It led to V2.0, which is now V2.2 under `skill-v2.2/` in bugfixbob/alternate-undefined_skill_call-lineage. This is the review as written then, with two marked corrections.
 
 ## What was reviewed, and why that version
 
@@ -40,7 +40,7 @@ The rule says marks are "boundary events inside a segment, never extra nodes". `
 |---|---|---|
 | `Wait?!` | `['Wait?', '!']` | 1 node |
 | `Hello...` | `['Hello.', '.', '.']` | 1 node |
-| `3.14 is pi.` | `['3.', '14 is pi.']` | 1 node |
+| `3.14 is pi.` | `['3.', '14 is pi.']` | 1 node *(withdrawn in V2.2: the owner kept 2 nodes, as in the D7 withdrawal)* |
 
 `tests/test_reference.py` only checks `nodes <= 1 + marks`, which these outputs satisfy, so the bug passes. 1.2.7 also lists A9 (reference.py) as `conforming, resolved_in: 1.2.1`, with `segment_with_relations()` and `Outcome.ASYMMETRIC`. Neither exists in the repo's reference.py. The manifest describes code that was never committed.
 
